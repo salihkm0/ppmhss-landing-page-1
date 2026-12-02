@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+
+  <!-- Subtle Ambient Circles -->
+  <circle cx="85%" cy="20%" r="180" fill="#FBBF24" opacity="0.06"/>
+  <circle cx="15%" cy="85%" r="220" fill="#FBBF24" opacity="0.04"/>
+
+  <!-- Inner Frame Card -->
+  <rect x="40" y="40" width="1120" height="720" rx="28" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+
+  <!-- Category Badge (Top Left) -->
+  <g transform="translate(80, 80)">
+    <rect width="186" height="36" rx="18" fill="rgba(251,191,36,0.15)" stroke="rgba(255,255,255,0.15)"/>
+    <text x="93" y="23" text-anchor="middle" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1">INFRASTRUCTURE</text>
+  </g>
+
+  <!-- Watermark Header (Top Right) -->
+  <g transform="translate(920, 95)">
+    <text x="0" y="0" fill="rgba(255,255,255,0.4)" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">P.P.M.H.S.S. KOTTUKKARA</text>
+    <text x="0" y="16" fill="rgba(255,255,255,0.25)" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600">ESTD. 1976 • GOLDEN JUBILEE</text>
+  </g>
+
+  <!-- Central Graphic Icon Shield -->
+  <g transform="translate(540, 310)">
+    <circle cx="60" cy="60" r="64" fill="rgba(251,191,36,0.15)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+    
+      <path d="M60 35 C50 25 30 25 20 30 L20 85 C30 80 50 80 60 90 C70 80 90 80 100 85 L100 30 C90 25 70 25 60 35 Z" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="60" y1="35" x2="60" y2="90" stroke="#FBBF24" stroke-width="4"/>
+      <line x1="30" y1="45" x2="50" y2="45" stroke="#FBBF24" stroke-width="2.5"/>
+      <line x1="30" y1="58" x2="50" y2="58" stroke="#FBBF24" stroke-width="2.5"/>
+      <line x1="70" y1="45" x2="90" y2="45" stroke="#FBBF24" stroke-width="2.5"/>
+      <line x1="70" y1="58" x2="90" y2="58" stroke="#FBBF24" stroke-width="2.5"/>
+    
+  </g>
+
+  <!-- Title & Subtitle (Centered Bottom) -->
+  <g transform="translate(600, 475)">
+    <text x="0" y="0" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">Knowledge Resource Central Library</text>
+    <text x="0" y="32" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Extensive collections of reference books, periodicals & digital archives</text>
+  </g>
+
+  <!-- Bottom Accent Bar -->
+  <rect x="80" y="735" width="1040" height="2" fill="rgba(255,255,255,0.08)"/>
+  <rect x="550" y="734" width="100" height="4" rx="2" fill="#FBBF24"/>
+</svg>

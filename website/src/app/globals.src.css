@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy-950: #02140e;
+  --color-navy-900: #064E3B;
+  --color-navy-800: #0E247D;
+  --color-navy-700: #1432A3;
+  --color-navy-100: #E0E7FF;
+  --color-navy-50: #EEF2FF;
+
+  --color-emerald-950: #022C14;
+  --color-emerald-900: #024C21;
+  --color-emerald-800: #035425;
+  --color-emerald-700: #047835;
+  --color-emerald-600: #059648;
+  --color-emerald-500: #10B981;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-50: #ECFDF5;
+
+  --color-gold-800: #92400E;
+  --color-gold-700: #B45309;
+  --color-gold-600: #D97706;
+  --color-gold-500: #F59E0B;
+  --color-gold-400: #FBBF24;
+  --color-gold-300: #FCD34D;
+  --color-gold-100: #FEF3C7;
+  --color-gold-50: #FFFBEB;
+
+  --color-canvas: #F8FAFC;
+  --color-canvas-alt: #EEF2F6;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  --navy-brand: #064E3B;
+  --emerald-brand: #047835;
+  --gold-brand: #F59E0B;
+  --midnight-brand: #02140e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #1E293B;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+}
+
+/* Glassmorphism Utilities */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(10, 26, 92, 0.08);
+}
+
+.glass-nav-dark {
+  background: rgba(5, 12, 43, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(10, 26, 92, 0.08);
+}
+
+.glass-card-dark {
+  background: rgba(10, 26, 92, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px -15px rgba(5, 12, 43, 0.4);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(10, 26, 92, 0.1);
+}
+
+/* Modern Web Guidance Dialog & Backdrop overscroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

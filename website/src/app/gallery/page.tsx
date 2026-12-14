@@ -48,7 +48,7 @@ function isVideoEntry(rawUrl?: string): boolean {
 }
 
 export default function GalleryPage() {
-  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(GALLERY_ITEMS);
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [showAllMobile, setShowAllMobile] = useState(false);

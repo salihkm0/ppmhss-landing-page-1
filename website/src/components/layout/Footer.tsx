@@ -1,14 +1,36 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { SCHOOL_INFO } from "@/data/schoolData";
+import { fetchPublicCollection } from "@/lib/api";
+
+const DEFAULT_FOOTER_SETTINGS = {
+  schoolCode: SCHOOL_INFO.schoolCode,
+  address: SCHOOL_INFO.contact.address,
+  contactEmail: SCHOOL_INFO.contact.email,
+  contactPhoneHS: SCHOOL_INFO.contact.phoneHS,
+  contactPhoneHSE: SCHOOL_INFO.contact.phoneHSE,
+  footerTagline: "Learning with purpose. Growing together. Since 1976.",
+  footerAbout:
+    "P.P.M.H.S.S. Kottukkara is an educational institution established in 1976 under Nediyiruppu Muslim Educational Association. We remain committed to quality education, inclusive learning, and the development of responsible individuals.",
+};
 
 export default function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+  const [settings, setSettings] = useState(DEFAULT_FOOTER_SETTINGS);
+
+  useEffect(() => {
+    fetchPublicCollection<Partial<typeof DEFAULT_FOOTER_SETTINGS>>(
+      "/settings",
+      DEFAULT_FOOTER_SETTINGS
+    ).then((res) => {
+      if (res) setSettings((prev) => ({ ...prev, ...res }));
+    });
+  }, []);
 
   if (pathname.startsWith("/admin")) {
     return null;
@@ -35,20 +57,17 @@ export default function Footer() {
                   P.P.M.H.S.S. Kottukkara
                 </h3>
                 <p className="text-[11px] font-medium text-slate-500">
-                  Estd. 1976 • School Code: {SCHOOL_INFO.schoolCode}
+                  Estd. 1976 • School Code: {settings.schoolCode || SCHOOL_INFO.schoolCode}
                 </p>
               </div>
             </div>
 
             <h4 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug max-w-sm">
-              Learning with purpose. Growing together. Since 1976.
+              {settings.footerTagline || DEFAULT_FOOTER_SETTINGS.footerTagline}
             </h4>
 
             <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
-              P.P.M.H.S.S. Kottukkara is an educational institution established in
-              1976 under Nediyiruppu Muslim Educational Association. We remain
-              committed to quality education, inclusive learning, and the
-              development of responsible individuals.
+              {settings.footerAbout || DEFAULT_FOOTER_SETTINGS.footerAbout}
             </p>
           </div>
 
@@ -137,18 +156,18 @@ export default function Footer() {
             </h4>
             <div className="space-y-2 text-xs text-slate-600">
               <p className="leading-relaxed">
-                {SCHOOL_INFO.contact.address}
+                {settings.address || SCHOOL_INFO.contact.address}
               </p>
               <p>
                 <a
-                  href={`mailto:${SCHOOL_INFO.contact.email}`}
+                  href={`mailto:${settings.contactEmail || SCHOOL_INFO.contact.email}`}
                   className="hover:text-[#047835] transition-colors"
                 >
-                  {SCHOOL_INFO.contact.email}
+                  {settings.contactEmail || SCHOOL_INFO.contact.email}
                 </a>
               </p>
-              <p>HS: {SCHOOL_INFO.contact.phoneHS}</p>
-              <p>HSE: {SCHOOL_INFO.contact.phoneHSE}</p>
+              <p>HS: {settings.contactPhoneHS || SCHOOL_INFO.contact.phoneHS}</p>
+              <p>HSE: {settings.contactPhoneHSE || SCHOOL_INFO.contact.phoneHSE}</p>
             </div>
 
             <div className="pt-1 rounded-lg overflow-hidden border border-slate-200 h-24 w-full bg-slate-100">

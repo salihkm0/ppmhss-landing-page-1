@@ -9,7 +9,7 @@ import {
   ChevronRight,
   FileText,
 } from "lucide-react";
-import { NEWS_AND_EVENTS, type NewsEventItem, type GalleryItem } from "@/data/schoolData";
+import { type NewsEventItem, type GalleryItem } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
 const DEFAULT_HERO_SETTINGS = {
@@ -17,6 +17,10 @@ const DEFAULT_HERO_SETTINGS = {
   heroTitleLine2: "grow and find your way.",
   heroSubtitle:
     "P.P.M.H.S.S. Kottukkara — Inclusive, value-grounded education for Classes 8 to 12 under KBPE & DHSE Kerala.",
+  heroStoryTitle: "Every student has a story. Let's help them shape it.",
+  heroStorySubtitle:
+    "A place where learning goes beyond classrooms, where curiosity is encouraged, values are nurtured, and every student gets the opportunity to discover their potential.",
+  heroSliderImages: [] as string[],
   schoolCode: "18083",
 };
 
@@ -45,39 +49,51 @@ export default function HeroSection() {
   const [slides, setSlides] = useState<HeroSlide[]>(FALLBACK_SLIDES);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [circulars, setCirculars] = useState<NewsEventItem[]>(NEWS_AND_EVENTS.slice(0, 2));
+  const [circulars, setCirculars] = useState<NewsEventItem[]>([]);
 
   useEffect(() => {
     fetchPublicCollection<Partial<typeof DEFAULT_HERO_SETTINGS>>(
       "/settings",
       DEFAULT_HERO_SETTINGS
     ).then((res) => {
-      if (res) setHeroSettings((prev) => ({ ...prev, ...res }));
-    });
-
-    fetchPublicCollection<GalleryItem[]>("/gallery", []).then((items) => {
-      const photoSlides = (items || [])
-        .filter(
-          (g) =>
-            g.image &&
-            !g.image.toLowerCase().endsWith(".mp4") &&
-            !g.image.includes("youtube.com") &&
-            !g.image.includes("vimeo.com")
-        )
-        .slice(0, 5)
-        .map((g) => ({ image: g.image, caption: g.title }));
-      if (photoSlides.length >= 2) {
-        setSlides(photoSlides);
+      if (res) {
+        setHeroSettings((prev) => ({ ...prev, ...res }));
+        if (Array.isArray(res.heroSliderImages) && res.heroSliderImages.length > 0) {
+          setSlides(
+            res.heroSliderImages.map((img, i) => ({
+              image: img,
+              caption: `P.P.M.H.S.S. Kottukkara Campus Slide ${i + 1}`,
+            }))
+          );
+          return;
+        }
       }
+      fetchPublicCollection<GalleryItem[]>("/gallery", []).then((items) => {
+        const photoSlides = (items || [])
+          .filter(
+            (g) =>
+              g.image &&
+              !g.image.toLowerCase().endsWith(".mp4") &&
+              !g.image.includes("youtube.com") &&
+              !g.image.includes("vimeo.com")
+          )
+          .slice(0, 5)
+          .map((g) => ({ image: g.image, caption: g.title }));
+        if (photoSlides.length >= 2) {
+          setSlides(photoSlides);
+        }
+      });
     });
 
-    fetchPublicCollection<NewsEventItem[]>("/news", NEWS_AND_EVENTS).then((items) => {
+    fetchPublicCollection<NewsEventItem[]>("/news", []).then((items) => {
       if (items && items.length > 0) {
         const prioritized = [
           ...items.filter((i) => i.isUrgent || i.category === "Notice"),
           ...items.filter((i) => !i.isUrgent && i.category !== "Notice"),
         ];
         setCirculars(prioritized.slice(0, 2));
+      } else {
+        setCirculars([]);
       }
     });
   }, []);
@@ -196,11 +212,13 @@ export default function HeroSection() {
         {/* Clean Editorial Intro (Quick Access buttons intentionally omitted) */}
         <div className="max-w-3xl">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-snug">
-            <span className="text-[#047835]">Every student has a story.</span>{" "}
-            Let&apos;s help them shape it.
+            <span className="text-[#047835]">
+              {heroSettings.heroStoryTitle || DEFAULT_HERO_SETTINGS.heroStoryTitle}
+            </span>
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-            {heroSettings.heroSubtitle} A place where learning goes beyond classrooms, where curiosity is encouraged, values are nurtured, and every student gets the opportunity to discover their potential.
+            {heroSettings.heroSubtitle}{" "}
+            {heroSettings.heroStorySubtitle || DEFAULT_HERO_SETTINGS.heroStorySubtitle}
           </p>
         </div>
 

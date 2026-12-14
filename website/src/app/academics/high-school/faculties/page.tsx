@@ -9,7 +9,7 @@ import { HIGH_SCHOOL_FACULTY, type FacultyMember } from "@/data/schoolExtendedDa
 import { fetchPublicCollection } from "@/lib/api";
 
 export default function HighSchoolFacultiesPage() {
-  const [faculty, setFaculty] = useState<FacultyMember[]>(HIGH_SCHOOL_FACULTY);
+  const [faculty, setFaculty] = useState<FacultyMember[]>([]);
 
   useEffect(() => {
     fetchPublicCollection<FacultyMember[]>(
@@ -82,8 +82,30 @@ export default function HighSchoolFacultiesPage() {
                     {f.qualification}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 text-[10px] text-slate-400 font-mono">
-                  {f.experienceYears}+ Years Teaching Experience
+                <div className="mt-4 pt-3 border-t border-slate-100 space-y-1 text-[11px] text-slate-500">
+                  <p className="text-[10px] text-slate-400 font-mono">
+                    {f.experienceYears}+ Years Teaching Experience
+                  </p>
+                  {Boolean((f as unknown as { email?: string }).email) && (
+                    <p className="truncate">
+                      <a
+                        href={`mailto:${(f as unknown as { email?: string }).email}`}
+                        className="text-[#047835] hover:underline"
+                      >
+                        {(f as unknown as { email?: string }).email}
+                      </a>
+                    </p>
+                  )}
+                  {Boolean((f as unknown as { phone?: string }).phone) && (
+                    <p className="font-mono text-slate-600">
+                      <a
+                        href={`tel:${(f as unknown as { phone?: string }).phone}`}
+                        className="hover:text-[#047835]"
+                      >
+                        {(f as unknown as { phone?: string }).phone}
+                      </a>
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

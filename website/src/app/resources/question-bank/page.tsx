@@ -22,7 +22,7 @@ interface ResourceRecord {
 }
 
 export default function QuestionBankPage() {
-  const [sets, setSets] = useState<ResourceRecord[]>(QUESTION_BANK_SETS);
+  const [sets, setSets] = useState<ResourceRecord[]>([]);
 
   useEffect(() => {
     fetchPublicCollection<ResourceRecord[]>("/resources", QUESTION_BANK_SETS).then(

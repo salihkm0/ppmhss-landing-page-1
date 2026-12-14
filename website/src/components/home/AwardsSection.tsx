@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { fetchPublicCollection } from "@/lib/api";
 
 const CAMPUS_HIGHLIGHTS = [
   {
@@ -36,7 +37,26 @@ const PROGRESS_LINKS = [
   { num: "05", label: "Scholarships & Recognitions", href: "/academics/scholarships" },
 ];
 
+const DEFAULT_SECTION_SETTINGS = {
+  campusHighlightImage: "/frames/frame_045.jpg",
+  beyondClassroomSubtitle:
+    "Some of the most meaningful lessons happen outside textbooks. Through participation, collaboration, and shared experiences, students discover new interests and grow with others.",
+  progressSubtitle:
+    "Behind every milestone are students who work hard, teachers who guide them, and families who support their journey. We celebrate the academic accomplishments, talents, and contributions that make our school community proud.",
+};
+
 export default function AwardsSection() {
+  const [settings, setSettings] = useState(DEFAULT_SECTION_SETTINGS);
+
+  useEffect(() => {
+    fetchPublicCollection<Partial<typeof DEFAULT_SECTION_SETTINGS>>(
+      "/settings",
+      DEFAULT_SECTION_SETTINGS
+    ).then((res) => {
+      if (res) setSettings((prev) => ({ ...prev, ...res }));
+    });
+  }, []);
+
   return (
     <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
@@ -52,9 +72,8 @@ export default function AwardsSection() {
                 <span className="text-[#047835]">happens everywhere.</span>
               </h2>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Some of the most meaningful lessons happen outside textbooks.
-                Through participation, collaboration, and shared experiences,
-                students discover new interests and grow with others.
+                {settings.beyondClassroomSubtitle ||
+                  DEFAULT_SECTION_SETTINGS.beyondClassroomSubtitle}
               </p>
             </div>
 
@@ -71,7 +90,7 @@ export default function AwardsSection() {
             <div className="lg:col-span-6">
               <div className="relative h-72 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
                 <Image
-                  src="/frames/frame_045.jpg"
+                  src={settings.campusHighlightImage || "/frames/frame_045.jpg"}
                   alt="Co-curricular and campus life at P.P.M.H.S.S. Kottukkara"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -106,10 +125,8 @@ export default function AwardsSection() {
               <span className="text-[#047835]">a story of effort.</span>
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Behind every milestone are students who work hard, teachers who
-              guide them, and families who support their journey. We celebrate
-              the academic accomplishments, talents, and contributions that make
-              our school community proud.
+              {settings.progressSubtitle ||
+                DEFAULT_SECTION_SETTINGS.progressSubtitle}
             </p>
             <div className="pt-2">
               <Link

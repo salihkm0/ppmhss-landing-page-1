@@ -31,7 +31,7 @@ const DEFAULT_SETTINGS: SiteSettingsData = {
 };
 
 export default function NewsAndEventsPage() {
-  const [newsList, setNewsList] = useState<NewsEventItem[]>(NEWS_AND_EVENTS);
+  const [newsList, setNewsList] = useState<NewsEventItem[]>([]);
   const [banner, setBanner] = useState<SiteSettingsData>(DEFAULT_SETTINGS);
   const [noticeTab, setNoticeTab] = useState<"active" | "archived">("active");
 
@@ -166,7 +166,7 @@ export default function NewsAndEventsPage() {
             {/* Right 4 Cols: Virtual Digital Noticeboard */}
             <div className="lg:col-span-4 space-y-8">
               {/* Noticeboard Box */}
-              <div className="rounded-3xl bg-white border-2 border-emerald-700/30 overflow-hidden shadow-sm sticky top-24">
+              <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs sticky top-24">
                 <div className="bg-[#064E3B] text-white p-5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Pin className="w-5 h-5 text-amber-300" />
@@ -194,64 +194,66 @@ export default function NewsAndEventsPage() {
                   </div>
                 </div>
 
-                <div className="p-5 divide-y divide-slate-100 space-y-4">
-                  {(() => {
-                    const nowMs = Date.now();
-                    const dynamicNotices = newsList
-                      .filter((n) => n.category === "Notice" || n.isUrgent || (n as unknown as { isArchived?: boolean }).isArchived)
-                      .map((n, idx) => {
-                        const rec = n as unknown as { expiresAt?: string; isArchived?: boolean; _id?: string };
-                        const expMs = rec.expiresAt ? Date.parse(rec.expiresAt) : NaN;
-                        const expired = Boolean(rec.isArchived) || (!Number.isNaN(expMs) && expMs < nowMs);
-                        return {
-                          id: rec._id || n.id || `dyn-${idx}`,
-                          date: n.date,
-                          title: n.title,
-                          body: n.summary,
-                          isUrgent: Boolean(n.isUrgent),
-                          expired,
-                        };
-                      });
+                <div className="p-5 space-y-4">
+                  <div className="max-h-[420px] overflow-y-auto divide-y divide-slate-100 pr-1">
+                    {(() => {
+                      const nowMs = Date.now();
+                      const dynamicNotices = newsList
+                        .filter((n) => n.category === "Notice" || n.isUrgent || (n as unknown as { isArchived?: boolean }).isArchived)
+                        .map((n, idx) => {
+                          const rec = n as unknown as { expiresAt?: string; isArchived?: boolean; _id?: string };
+                          const expMs = rec.expiresAt ? Date.parse(rec.expiresAt) : NaN;
+                          const expired = Boolean(rec.isArchived) || (!Number.isNaN(expMs) && expMs < nowMs);
+                          return {
+                            id: rec._id || n.id || `dyn-${idx}`,
+                            date: n.date,
+                            title: n.title,
+                            body: n.summary,
+                            isUrgent: Boolean(n.isUrgent),
+                            expired,
+                          };
+                        });
 
-                    const combined =
-                      noticeTab === "active"
-                        ? [
-                            ...dynamicNotices.filter((d) => !d.expired),
-                            ...urgentAnnouncements,
-                          ]
-                        : dynamicNotices.filter((d) => d.expired);
+                      const combined =
+                        noticeTab === "active"
+                          ? [
+                              ...dynamicNotices.filter((d) => !d.expired),
+                              ...urgentAnnouncements,
+                            ]
+                          : dynamicNotices.filter((d) => d.expired);
 
-                    if (combined.length === 0) {
-                      return (
-                        <p className="text-xs text-slate-400 text-center py-6">
-                          {noticeTab === "archived"
-                            ? "No expired or archived notices yet."
-                            : "No active notices."}
-                        </p>
-                      );
-                    }
+                      if (combined.length === 0) {
+                        return (
+                          <p className="text-xs text-slate-400 text-center py-6">
+                            {noticeTab === "archived"
+                              ? "No expired or archived notices yet."
+                              : "No active notices."}
+                          </p>
+                        );
+                      }
 
-                    return combined.map((ann) => (
-                      <div key={ann.id} className="pt-4 first:pt-0">
-                        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-                          <span>{ann.date}</span>
-                          {ann.isUrgent && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-100 text-rose-800">
-                              Urgent
-                            </span>
-                          )}
+                      return combined.slice(0, 4).map((ann) => (
+                        <div key={ann.id} className="py-3.5 first:pt-0 last:pb-0">
+                          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+                            <span className="truncate">{ann.date}</span>
+                            {ann.isUrgent && (
+                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 flex-shrink-0">
+                                Urgent
+                              </span>
+                            )}
+                          </div>
+                          <h4 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+                            {ann.title}
+                          </h4>
+                          <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
+                            {ann.body}
+                          </p>
                         </div>
-                        <h4 className="text-sm font-bold text-slate-900 leading-snug">
-                          {ann.title}
-                        </h4>
-                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                          {ann.body}
-                        </p>
-                      </div>
-                    ));
-                  })()}
+                      ));
+                    })()}
+                  </div>
 
-                  <div className="pt-4">
+                  <div className="pt-3 border-t border-slate-100">
                     <Link
                       href="/resources/downloads"
                       className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-[#064E3B] hover:text-white text-slate-800 transition-all"

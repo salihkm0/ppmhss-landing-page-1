@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-} from "framer-motion";
-import { ChevronRight, Sparkles, ChevronDown } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { fetchPublicCollection } from "@/lib/api";
+import { type GalleryItem } from "@/data/schoolData";
 
 interface BreadcrumbItem {
   label: string;
@@ -27,30 +24,113 @@ interface PageHeroProps {
   totalFrames?: number;
 }
 
-function resolveSequenceForPath(
+type HeroVariant =
+  | "centered-editorial"
+  | "banner"
+  | "academic-feature"
+  | "split-clean"
+  | "utility-header";
+
+function getHeroConfig(
   pathname: string,
-  customFolder?: string,
-  customTotal?: number
-): { folder: string; totalFrames: number } {
+  bgImage?: string,
+  customFolder?: string
+): {
+  variant: HeroVariant;
+  slides: string[];
+  galleryCategories: string[];
+} {
+  if (bgImage) {
+    return { variant: "banner", slides: [bgImage], galleryCategories: [] };
+  }
   if (customFolder) {
-    return { folder: customFolder, totalFrames: customTotal ?? 60 };
+    return {
+      variant: "banner",
+      slides: [
+        `${customFolder}/frame_001.jpg`,
+        `${customFolder}/frame_030.jpg`,
+        `${customFolder}/frame_055.jpg`,
+      ],
+      galleryCategories: ["Campus"],
+    };
   }
-  if (pathname.startsWith("/academics")) {
-    return { folder: "/frames-labs", totalFrames: 60 };
-  }
+
+  // 1. Utility & Downloads Pages -> Clean Soft-Mint Architectural Header
   if (
     pathname.startsWith("/resources") ||
-    pathname.startsWith("/about") ||
-    pathname.startsWith("/institute")
+    pathname.startsWith("/academics/calendar") ||
+    pathname.startsWith("/academics/curriculum") ||
+    pathname.startsWith("/academics/scholarships") ||
+    pathname.startsWith("/contact") ||
+    pathname.startsWith("/portals")
   ) {
-    return { folder: "/frames-library", totalFrames: 60 };
+    return {
+      variant: "utility-header",
+      slides: ["/frames-library/frame_015.jpg"],
+      galleryCategories: [],
+    };
   }
-  return { folder: "/frames", totalFrames: 90 };
-}
 
-function getFramePath(folder: string, index: number): string {
-  const frameNumber = String(index + 1).padStart(3, "0");
-  return `${folder}/frame_${frameNumber}.jpg`;
+  // 2. News, Alumni, Admissions -> Clean Editorial Split Header with Framed Visual
+  if (
+    pathname.startsWith("/news-events") ||
+    pathname.startsWith("/alumni") ||
+    pathname.startsWith("/admissions")
+  ) {
+    const startFrame = pathname.startsWith("/alumni")
+      ? "/frames-about/frame_075.jpg"
+      : pathname.startsWith("/admissions")
+      ? "/frames/frame_030.jpg"
+      : "/frames/frame_050.jpg";
+    return {
+      variant: "split-clean",
+      slides: [startFrame, "/frames/frame_065.jpg"],
+      galleryCategories: ["Events & Celebrations", "Campus"],
+    };
+  }
+
+  // 3. About & Institute & Philosophy -> Centered Prestigious Editorial Hero
+  if (
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/institute") ||
+    pathname.startsWith("/academics/vision") ||
+    pathname.startsWith("/academics/mission") ||
+    pathname.startsWith("/academics/about")
+  ) {
+    return {
+      variant: "centered-editorial",
+      slides: [
+        "/frames-about/frame_015.jpg",
+        "/frames-about/frame_060.jpg",
+      ],
+      galleryCategories: ["Campus"],
+    };
+  }
+
+  // 4. Academics Wings & Faculties -> Asymmetric Academic Feature Header
+  if (pathname.startsWith("/academics")) {
+    const offset = pathname.includes("high-school") ? 35 : 10;
+    return {
+      variant: "academic-feature",
+      slides: [
+        `/frames-labs/frame_${String(offset).padStart(3, "0")}.jpg`,
+        `/frames-labs/frame_${String(offset + 15).padStart(3, "0")}.jpg`,
+      ],
+      galleryCategories: ["Academics"],
+    };
+  }
+
+  // 5. Campus Life, Gallery, Awards -> Dark-Emerald Photo Slider Banner
+  const first = pathname.includes("awards")
+    ? "/frames/frame_075.jpg"
+    : pathname.includes("gallery")
+    ? "/frames/frame_040.jpg"
+    : "/frames/frame_060.jpg";
+  return {
+    variant: "banner",
+    slides: [first, "/frames/frame_085.jpg", "/frames/frame_015.jpg"],
+    galleryCategories: ["Sports", "Arts & Culture", "Events & Celebrations"],
+  };
 }
 
 export default function PageHero({
@@ -59,202 +139,361 @@ export default function PageHero({
   subtitle,
   badge = "Golden Jubilee 1976–2026",
   breadcrumbs,
+  bgImage,
   folder: customFolder,
-  totalFrames: customTotal,
 }: PageHeroProps) {
   const pathname = usePathname();
-  const { folder, totalFrames } = resolveSequenceForPath(
-    pathname,
-    customFolder,
-    customTotal
-  );
+  const config = getHeroConfig(pathname, bgImage, customFolder);
+  const [slides, setSlides] = useState<string[]>(config.slides);
+  const [activeSlide, setActiveSlide] = useState(0);
 
-  const containerRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
-  const currentFrameRef = useRef(0);
+  useEffect(() => {
+    setActiveSlide(0);
+    setSlides(config.slides);
 
-  const [activeFrameDisplay, setActiveFrameDisplay] = useState(1);
+    if (bgImage || config.galleryCategories.length === 0) return;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+    fetchPublicCollection<GalleryItem[]>("/gallery", []).then((items) => {
+      const photos = (items || [])
+        .filter(
+          (g) =>
+            g.image &&
+            !g.image.toLowerCase().endsWith(".mp4") &&
+            !g.image.includes("youtube.com") &&
+            !g.image.includes("vimeo.com") &&
+            config.galleryCategories.includes(g.category)
+        )
+        .map((g) => g.image)
+        .slice(0, 3);
 
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.55, 0.8], [1, 1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.8], [0, -30]);
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-  const drawFrame = useCallback(
-    (frameIndex: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      let img = imagesRef.current[frameIndex];
-      if (!img || !img.complete || img.naturalWidth === 0) {
-        for (let offset = 1; offset < totalFrames; offset++) {
-          const prev = imagesRef.current[frameIndex - offset];
-          if (prev && prev.complete && prev.naturalWidth > 0) {
-            img = prev;
-            break;
-          }
-          const next = imagesRef.current[frameIndex + offset];
-          if (next && next.complete && next.naturalWidth > 0) {
-            img = next;
-            break;
-          }
-        }
+      if (photos.length > 0) {
+        setSlides(photos);
       }
-      if (!img || !img.complete || img.naturalWidth === 0) return;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, bgImage, customFolder]);
 
-      const cw = canvas.width;
-      const ch = canvas.height;
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
-      const scale = Math.max(cw / iw, ch / ih);
-      const drawW = iw * scale;
-      const drawH = ih * scale;
-      const offsetX = (cw - drawW) / 2;
-      const offsetY = (ch - drawH) / 2;
-
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-    },
-    [totalFrames]
+  const BreadcrumbNav = ({
+    dark = false,
+    centered = false,
+  }: {
+    dark?: boolean;
+    centered?: boolean;
+  }) => (
+    <nav
+      className={`flex items-center flex-wrap gap-1.5 text-xs ${
+        centered ? "justify-center" : ""
+      } ${dark ? "text-slate-300" : "text-slate-500"}`}
+    >
+      <Link
+        href="/"
+        className={
+          dark
+            ? "hover:text-white transition-colors"
+            : "hover:text-[#047835] transition-colors"
+        }
+      >
+        Home
+      </Link>
+      {breadcrumbs.map((crumb, idx) => (
+        <React.Fragment key={idx}>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          {crumb.href ? (
+            <Link
+              href={crumb.href}
+              className={
+                dark
+                  ? "hover:text-white transition-colors"
+                  : "hover:text-[#047835] transition-colors"
+              }
+            >
+              {crumb.label}
+            </Link>
+          ) : (
+            <span
+              className={`font-semibold ${
+                dark ? "text-emerald-300" : "text-[#047835]"
+              }`}
+            >
+              {crumb.label}
+            </span>
+          )}
+        </React.Fragment>
+      ))}
+    </nav>
   );
 
-  useEffect(() => {
-    const handleResize = () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      drawFrame(currentFrameRef.current);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [drawFrame]);
-
-  useEffect(() => {
-    let isCancelled = false;
-    imagesRef.current = new Array(totalFrames).fill(null);
-    currentFrameRef.current = 0;
-    setActiveFrameDisplay(1);
-
-    for (let i = 0; i < totalFrames; i++) {
-      const img = new window.Image();
-      img.src = getFramePath(folder, i);
-      img.onload = () => {
-        if (isCancelled) return;
-        imagesRef.current[i] = img;
-        if (i === 0 || i === currentFrameRef.current) {
-          requestAnimationFrame(() => drawFrame(currentFrameRef.current));
-        }
-      };
-    }
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [folder, totalFrames, drawFrame]);
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const targetIndex = Math.min(
-      totalFrames - 1,
-      Math.max(0, Math.floor(latest * (totalFrames - 1)))
-    );
-
-    if (targetIndex !== currentFrameRef.current) {
-      currentFrameRef.current = targetIndex;
-      setActiveFrameDisplay(targetIndex + 1);
-      requestAnimationFrame(() => drawFrame(targetIndex));
-    }
-  });
-
-  return (
-    <section
-      ref={containerRef}
-      className="relative h-[165vh] sm:h-[200vh] bg-slate-950 text-white"
-    >
-      {/* Sticky Full-Viewport Canvas Hero Stage */}
-      <div className="sticky top-0 h-dvh w-full flex flex-col justify-center overflow-hidden">
-        {/* Scroll-Scrubbed Canvas Background */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#021812] via-[#043324] to-[#01140e]">
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#021812] via-[#043324]/75 to-[#021812]/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.22),transparent_70%)]" />
-        </div>
-
-        <motion.div
-          style={{ opacity: contentOpacity, y: contentY }}
-          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-12 sm:pt-16"
-        >
-          <div className="max-w-3xl space-y-3 sm:space-y-4">
-            {/* Breadcrumbs */}
-            <nav className="flex items-center flex-wrap gap-2 text-xs text-slate-300 mb-1">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              {breadcrumbs.map((crumb, idx) => (
-                <React.Fragment key={idx}>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                  {crumb.href ? (
-                    <Link
-                      href={crumb.href}
-                      className="hover:text-white transition-colors"
-                    >
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className="text-amber-300 font-semibold">
-                      {crumb.label}
-                    </span>
-                  )}
-                </React.Fragment>
-              ))}
-            </nav>
-
+  // Variant 1: Centered Prestigious Editorial Hero (About, Institute, Vision/Mission)
+  if (config.variant === "centered-editorial") {
+    return (
+      <section className="bg-white pt-24 sm:pt-28 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="max-w-3xl mx-auto text-center space-y-3.5 pt-2">
+            <BreadcrumbNav centered />
             {badge && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 border border-white/20 text-[11px] sm:text-xs font-semibold shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#047835]">
                 {badge}
-              </div>
+              </p>
             )}
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
               {title}{" "}
               {highlightedText && (
-                <span className="text-emerald-400">{highlightedText}</span>
+                <span className="text-[#047835]">{highlightedText}</span>
               )}
             </h1>
-
-            <p className="text-sm sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
               {subtitle}
             </p>
+          </div>
 
-            <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 animate-bounce">
-              <span>Scroll to Explore</span>
-              <ChevronDown className="w-4 h-4" />
+          <div className="relative h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
+            {slides.map((src, idx) => (
+              <div
+                key={`${src}-${idx}`}
+                className={`absolute inset-0 transition-opacity duration-700 ${
+                  idx === activeSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={src}
+                  alt={title}
+                  fill
+                  priority={idx === 0}
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Variant 3: Asymmetric Academic Feature Hero (High School, Higher Secondary, Faculties)
+  if (config.variant === "academic-feature") {
+    return (
+      <section className="bg-white pt-24 sm:pt-28 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-slate-50 border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
+            <div className="lg:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-3.5 border-l-4 border-[#047835]">
+              <BreadcrumbNav />
+              {badge && (
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                  {badge}
+                </p>
+              )}
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.12]">
+                {title}{" "}
+                {highlightedText && (
+                  <span className="text-[#047835]">{highlightedText}</span>
+                )}
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[280px] bg-slate-200">
+              {slides.map((src, idx) => (
+                <div
+                  key={`${src}-${idx}`}
+                  className={`absolute inset-0 transition-opacity duration-700 ${
+                    idx === activeSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={title}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
             </div>
           </div>
-        </motion.div>
+        </div>
+      </section>
+    );
+  }
 
-        {/* Bottom Scrub Progress Indicator */}
-        <div className="absolute bottom-4 left-4 right-4 sm:left-8 sm:right-8 z-20 pointer-events-none">
-          <div className="h-1 w-full bg-white/15 rounded-full overflow-hidden backdrop-blur-md">
-            <motion.div
-              style={{ width: progressWidth }}
-              className="h-full bg-gradient-to-r from-emerald-400 to-amber-300 rounded-full"
-            />
+  // Variant 4: Split Clean Editorial Hero (News, Alumni, Admissions)
+  if (config.variant === "split-clean") {
+    return (
+      <section className="bg-white pt-24 sm:pt-28 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-4 sm:py-6 border-b border-slate-200/80">
+            <div className="lg:col-span-7 space-y-3.5">
+              <BreadcrumbNav />
+              {badge && (
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                  {badge}
+                </p>
+              )}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
+                {title}{" "}
+                {highlightedText && (
+                  <span className="text-[#047835]">{highlightedText}</span>
+                )}
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
+                {slides.map((src, idx) => (
+                  <div
+                    key={`${src}-${idx}`}
+                    className={`absolute inset-0 transition-opacity duration-700 ${
+                      idx === activeSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt={title}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 100vw, 450px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
+                  <span className="text-[11px] font-semibold tracking-wide text-emerald-200">
+                    P.P.M.H.S.S. Kottukkara
+                  </span>
+                  {slides.length > 1 && (
+                    <div className="flex items-center gap-1">
+                      {slides.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveSlide(idx)}
+                          aria-label={`Slide ${idx + 1}`}
+                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                            idx === activeSlide ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Variant 5: Minimal Clean Soft-Mint Architectural Header (Resources, Calendar, Curriculum, Contact, Portals)
+  if (config.variant === "utility-header") {
+    return (
+      <section className="bg-white pt-24 sm:pt-28 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#f3f9f6] border border-emerald-900/10 p-7 sm:p-11 space-y-3">
+            <BreadcrumbNav />
+            {badge && (
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                {badge}
+              </p>
+            )}
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.14] max-w-3xl">
+              {title}{" "}
+              {highlightedText && (
+                <span className="text-[#047835]">{highlightedText}</span>
+              )}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+              {subtitle}
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Variant 2: Contained Dark-Emerald Photo Slider Banner (Campus Life, Gallery, Awards)
+  return (
+    <section className="bg-white pt-24 sm:pt-28 pb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#062317] text-white min-h-[300px] sm:min-h-[360px] flex items-end sm:items-center shadow-lg">
+          {slides.map((src, idx) => (
+            <div
+              key={`${src}-${idx}`}
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                idx === activeSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={src}
+                alt={title}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover"
+              />
+            </div>
+          ))}
+
+          <div className="absolute inset-0 bg-gradient-to-r from-[#062317] via-[#062317]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+
+          <div className="relative z-10 w-full p-7 sm:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-3">
+              <BreadcrumbNav dark />
+
+              {badge && (
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  {badge}
+                </p>
+              )}
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                {title}{" "}
+                {highlightedText && (
+                  <span className="text-emerald-300 font-semibold">
+                    {highlightedText}
+                  </span>
+                )}
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
+
+            {slides.length > 1 && (
+              <div className="flex items-center gap-1.5 self-end">
+                {slides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Hero slide ${idx + 1}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === activeSlide
+                        ? "w-5 bg-white"
+                        : "w-1.5 bg-white/45 hover:bg-white/75"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

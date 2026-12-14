@@ -22,7 +22,7 @@ interface ResourceRecord {
 }
 
 export default function PreviousPapersPage() {
-  const [papers, setPapers] = useState<ResourceRecord[]>(PREVIOUS_PAPERS);
+  const [papers, setPapers] = useState<ResourceRecord[]>([]);
   const [selectedClass, setSelectedClass] = useState<string>("ALL");
 
   useEffect(() => {

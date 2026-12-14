@@ -18,7 +18,7 @@ interface ResourceRecord {
 }
 
 export default function HolidayWorksheetsPage() {
-  const [worksheets, setWorksheets] = useState<ResourceRecord[]>(HOLIDAY_WORKSHEETS);
+  const [worksheets, setWorksheets] = useState<ResourceRecord[]>([]);
 
   useEffect(() => {
     fetchPublicCollection<ResourceRecord[]>("/resources", HOLIDAY_WORKSHEETS).then(

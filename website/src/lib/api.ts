@@ -12,14 +12,12 @@ export async function fetchPublicCollection<T>(
     const res = await fetch(`${API_BASE}${endpoint}`, {
       cache: "no-store",
     });
-    if (!res.ok) return fallback;
-    const data = await res.json();
-    if (Array.isArray(data) && data.length === 0 && Array.isArray(fallback)) {
-      return fallback;
+    if (!res.ok) {
+      return (Array.isArray(fallback) ? [] : fallback) as T;
     }
-    return data;
+    return (await res.json()) as T;
   } catch {
-    return fallback;
+    return (Array.isArray(fallback) ? [] : fallback) as T;
   }
 }
 

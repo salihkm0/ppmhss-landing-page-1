@@ -22,11 +22,20 @@ const MONGODB_URI =
 const allowedOrigins = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
+  "http://localhost:3001",
+  "http://127.0.0.1:3001",
   ...(process.env.CORS_ORIGIN || "")
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean),
 ];
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true;
+  return false;
+}
 
 function sanitizeValue(val) {
   if (Array.isArray(val)) return val.map(sanitizeValue);
@@ -49,7 +58,7 @@ app.use(
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      if (isAllowedOrigin(origin)) return cb(null, true);
       return cb(new Error("CORS policy: origin not allowed"));
     },
     credentials: true,

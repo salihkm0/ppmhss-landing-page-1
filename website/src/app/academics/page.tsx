@@ -1,14 +1,21 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { fetchPublicCollection } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Academic Programmes | P.P.M.H.S.S. Kottukkara",
-  description:
-    "Explore academic programmes at P.P.M.H.S.S. Kottukkara: High School (Classes 8–10) and Higher Secondary streams (Biology, Computer Science, Commerce, Humanities, Sociology).",
-};
+interface StreamRecord {
+  _id?: string;
+  id?: string;
+  slug?: string;
+  name: string;
+  code?: string;
+  level?: string;
+  description: string;
+  image: string;
+}
 
 const HIGH_SCHOOL_PILLARS = [
   "Knowledge across essential subjects",
@@ -16,79 +23,32 @@ const HIGH_SCHOOL_PILLARS = [
   "Preparation for Higher Secondary",
 ];
 
-const STREAM_CARDS = [
-  {
-    num: "01",
-    badge: "Science",
-    title: "Biology",
-    description:
-      "Explore scientific concepts and develop an understanding of the living world with Physics, Chemistry, Biology & Mathematics.",
-    href: "/academics/higher-secondary",
-    image: "/frames/frame_025.jpg",
-    headerBg: "bg-[#b4532a] text-white",
-    badgeBg: "bg-white/20 text-white",
-  },
-  {
-    num: "02",
-    badge: "Science",
-    title: "Computer Science",
-    description:
-      "Explore computing concepts while developing analytical, programming, and mathematical problem-solving skills.",
-    href: "/academics/higher-secondary",
-    image: "/frames/frame_045.jpg",
-    headerBg: "bg-[#c5c2e6] text-slate-900",
-    badgeBg: "bg-slate-900/10 text-slate-800",
-  },
-  {
-    num: "03",
-    badge: "Commerce",
-    title: "Commerce (Computer Application)",
-    description:
-      "An introduction to business, accountancy, commerce, and financial understanding alongside computer applications.",
-    href: "/academics/higher-secondary",
-    image: "/frames/frame_055.jpg",
-    headerBg: "bg-[#d6e4d8] text-slate-900",
-    badgeBg: "bg-slate-900/10 text-slate-800",
-  },
-  {
-    num: "04",
-    badge: "Humanities",
-    title: "Humanities (Statistics)",
-    description:
-      "Explore society, history, economics, and people with a published pathway that includes Statistics and Political Science.",
-    href: "/academics/higher-secondary",
-    image: "/frames/frame_070.jpg",
-    headerBg: "bg-[#c5c2e6] text-slate-900",
-    badgeBg: "bg-slate-900/10 text-slate-800",
-  },
-  {
-    num: "05",
-    badge: "Humanities",
-    title: "Sociology",
-    description:
-      "Explore society, culture, and the social institutions that shape communities and the world around us.",
-    href: "/academics/higher-secondary",
-    image: "/frames/frame_080.jpg",
-    headerBg: "bg-[#d6e4d8] text-slate-900",
-    badgeBg: "bg-slate-900/10 text-slate-800",
-  },
-];
-
 export default function AcademicsHubPage() {
+  const [streams, setStreams] = useState<StreamRecord[]>([]);
+
+  useEffect(() => {
+    fetchPublicCollection<StreamRecord[]>(
+      "/streams?level=Higher%20Secondary",
+      []
+    ).then((data) => {
+      setStreams(Array.isArray(data) ? data : []);
+    });
+  }, []);
+
   return (
     <div className="bg-white pt-24 sm:pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Contained Rounded Dark-Emerald Hero Banner */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#03261a] text-white min-h-[340px] sm:min-h-[380px] flex items-center shadow-lg">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#062317] text-white min-h-[340px] sm:min-h-[380px] flex items-center shadow-lg">
           <Image
-            src="/frames/frame_001.jpg"
+            src="/frames-labs/frame_001.jpg"
             alt="Academic Programmes at P.P.M.H.S.S. Kottukkara"
             fill
             priority
             sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover opacity-40"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#021812]/95 via-[#03261a]/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#062317] via-[#062317]/80 to-transparent" />
 
           <div className="relative z-10 p-7 sm:p-12 max-w-2xl space-y-4">
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
@@ -171,7 +131,7 @@ export default function AcademicsHubPage() {
           </div>
         </div>
 
-        {/* Higher Secondary Streams Grid */}
+        {/* Higher Secondary Streams Grid (Live from MongoDB) */}
         <div className="space-y-8 pt-6 border-t border-slate-100">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
@@ -184,69 +144,80 @@ export default function AcademicsHubPage() {
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               Explore the school&apos;s published Science, Commerce, and
-              Humanities offerings. Each pathway provides a structured way to
-              develop knowledge, interests, and abilities.
+              Humanities offerings managed in the CMS.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {STREAM_CARDS.map((card) => (
+            {streams.map((stream, idx) => (
               <Link
-                key={card.num}
-                href={card.href}
-                className="group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow flex flex-col"
+                key={stream._id || stream.id || idx}
+                href="/academics/higher-secondary"
+                className="group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-lg hover:border-[#047835]/40 transition-all duration-300 flex flex-col justify-between"
               >
-                <div className={`p-6 space-y-2.5 flex-1 ${card.headerBg}`}>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${card.badgeBg}`}
-                    >
-                      {card.badge}
-                    </span>
-                    <span className="text-xs font-semibold opacity-75 tabular-nums">
-                      {card.num}
-                    </span>
+                <div>
+                  <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
+                    {stream.image && (
+                      <Image
+                        src={stream.image}
+                        alt={stream.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[#064E3B] shadow-xs">
+                        {stream.code || "DHSE"}
+                      </span>
+                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-slate-950/70 text-white backdrop-blur-xs">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold leading-snug">{card.title}</h3>
-                  <p className="text-xs opacity-90 leading-relaxed">
-                    {card.description}
-                  </p>
+
+                  <div className="p-6 space-y-2">
+                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#047835] transition-colors leading-snug">
+                      {stream.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {stream.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="relative h-44 w-full bg-slate-100">
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute bottom-3 left-3 w-8 h-8 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-sm">
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
+                <div className="px-6 py-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#047835]">
+                  <span>Explore Stream</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             ))}
 
             {/* Solid Green CTA Card */}
-            <div className="rounded-2xl bg-[#047835] text-white p-7 flex flex-col justify-end space-y-4 min-h-[320px]">
-              <div className="space-y-2">
-                <h3 className="text-xl font-bold leading-snug">
-                  Find the pathway that&apos;s right for you.
-                </h3>
-                <p className="text-xs text-emerald-100 leading-relaxed">
-                  Speak with the school for current programme details and
-                  admission enquiries.
-                </p>
-              </div>
-              <div>
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-900 hover:bg-emerald-50 transition-colors"
-                >
-                  <span>Enquire about programmes</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+            <div className="rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#047835] text-white p-7 flex flex-col justify-between min-h-[320px] shadow-sm">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200">
+                Admissions Guidance
+              </span>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold leading-snug">
+                    Find the pathway that&apos;s right for you.
+                  </h3>
+                  <p className="text-xs text-emerald-100 leading-relaxed">
+                    Speak with the school for current programme details and
+                    admission enquiries.
+                  </p>
+                </div>
+                <div>
+                  <Link
+                    href="/admissions"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-slate-900 hover:bg-emerald-50 transition-colors shadow-xs"
+                  >
+                    <span>Enquire about programmes</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

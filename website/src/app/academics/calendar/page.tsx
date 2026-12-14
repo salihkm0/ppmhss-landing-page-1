@@ -27,7 +27,7 @@ interface CalendarEventItem {
 
 export default function AcademicCalendarPage() {
   const categories = ["All", "Exam", "Holiday", "Event", "Academic"];
-  const [events, setEvents] = useState<CalendarEventItem[]>(ACADEMIC_CALENDAR_EVENTS);
+  const [events, setEvents] = useState<CalendarEventItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [countdown, setCountdown] = useState({

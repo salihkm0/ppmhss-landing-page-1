@@ -73,7 +73,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 antialiased overflow-x-clip selection:bg-emerald-600 selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white text-slate-800 antialiased overflow-x-clip selection:bg-emerald-600 selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -104,12 +104,10 @@ export default function HigherSecondaryPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {ACADEMIC_STREAMS.filter((s) => s.level === "Higher Secondary").map((stream, sIdx) => (
+            {ACADEMIC_STREAMS.filter((s) => s.level === "Higher Secondary").map((stream) => (
               <div
                 key={stream.id}
-                className={`group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-sm hover:border-emerald-400 hover:shadow-xl transition-all duration-300 flex-col justify-between ${
-                  sIdx >= 2 ? "hidden md:flex" : "flex"
-                }`}
+                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-[#047835]/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* High Quality Stream Image Banner */}

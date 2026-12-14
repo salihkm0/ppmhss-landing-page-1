@@ -3,18 +3,18 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { X, ArrowRight } from "lucide-react";
-import { LEADERSHIP_MESSAGES, LeadershipMessage } from "@/data/schoolData";
+import { type LeadershipMessage } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
 export default function LeadershipSection() {
   const [activeLeader, setActiveLeader] = useState<LeadershipMessage | null>(null);
-  const [leaders, setLeaders] = useState<LeadershipMessage[]>(LEADERSHIP_MESSAGES);
+  const [leaders, setLeaders] = useState<LeadershipMessage[]>([]);
   const [slideIndex, setSlideIndex] = useState(0);
 
   useEffect(() => {
-    fetchPublicCollection<LeadershipMessage[]>("/leadership", LEADERSHIP_MESSAGES).then(
+    fetchPublicCollection<LeadershipMessage[]>("/leadership", []).then(
       (data) => {
-        if (data && data.length > 0) setLeaders(data);
+        setLeaders(Array.isArray(data) ? data : []);
       }
     );
   }, []);

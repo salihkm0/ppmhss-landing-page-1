@@ -43,8 +43,8 @@ interface GovernanceMemberRecord {
 }
 
 export default function AdministrationPage() {
-  const [leaders, setLeaders] = useState<LeadershipMessage[]>(LEADERSHIP_MESSAGES);
-  const [ptaMembers, setPtaMembers] = useState<PtaMemberRecord[]>(PTA_COMMITTEE);
+  const [leaders, setLeaders] = useState<LeadershipMessage[]>([]);
+  const [ptaMembers, setPtaMembers] = useState<PtaMemberRecord[]>([]);
   const [governance, setGovernance] = useState<GovernanceMemberRecord[]>([]);
 
   useEffect(() => {
@@ -377,7 +377,7 @@ export default function AdministrationPage() {
                     .map((m, idx) => (
                       <div
                         key={m._id || idx}
-                        className="p-5 rounded-2xl bg-[#FAF9F5] border border-slate-200 shadow-xs flex flex-col items-center text-center"
+                        className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#047835]/40 shadow-xs hover:shadow-md transition-all flex flex-col items-center text-center"
                       >
                         <div className="relative w-20 h-20 rounded-full overflow-hidden bg-emerald-100 border-2 border-amber-400/60 flex items-center justify-center text-sm font-bold text-[#064E3B] mb-3">
                           {m.image ? (
@@ -413,7 +413,7 @@ export default function AdministrationPage() {
                     .map((m, idx) => (
                       <div
                         key={m._id || idx}
-                        className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col items-center text-center"
+                        className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#047835]/40 shadow-xs hover:shadow-md transition-all flex flex-col items-center text-center"
                       >
                         <div className="relative w-20 h-20 rounded-full overflow-hidden bg-slate-100 border-2 border-emerald-700/30 flex items-center justify-center text-sm font-bold text-[#064E3B] mb-3">
                           {m.image ? (

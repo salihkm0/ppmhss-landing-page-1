@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { GALLERY_ITEMS, type GalleryItem } from "@/data/schoolData";
+import { type GalleryItem } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
 const CATEGORIES = [
@@ -17,12 +17,12 @@ const CATEGORIES = [
 ];
 
 export default function GalleryPreview() {
-  const [items, setItems] = useState<GalleryItem[]>(GALLERY_ITEMS);
+  const [items, setItems] = useState<GalleryItem[]>([]);
   const [activeCategory, setActiveCategory] = useState("All");
 
   useEffect(() => {
-    fetchPublicCollection<GalleryItem[]>("/gallery", GALLERY_ITEMS).then((data) => {
-      if (data && data.length > 0) setItems(data);
+    fetchPublicCollection<GalleryItem[]>("/gallery", []).then((data) => {
+      setItems(Array.isArray(data) ? data : []);
     });
   }, []);
 

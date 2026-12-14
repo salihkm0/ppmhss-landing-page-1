@@ -128,6 +128,8 @@ const facultySchema = new mongoose.Schema(
     experienceYears: { type: Number, default: 5 },
     isFormer: { type: Boolean, default: false },
     tenure: { type: String, default: "" },
+    email: { type: String, default: "" },
+    phone: { type: String, default: "" },
     image: { type: String, required: true },
   },
   { timestamps: true }
@@ -239,6 +241,53 @@ const siteSettingsSchema = new mongoose.Schema(
       type: String,
       default:
         "Resources consistently directed toward modern laboratories, digital classrooms, and student welfare.",
+    },
+    // Extended Home & Footer Editorial Content
+    heroSliderImages: { type: [String], default: [] },
+    heroStoryTitle: {
+      type: String,
+      default: "Every student has a story. Let's help them shape it.",
+    },
+    heroStorySubtitle: {
+      type: String,
+      default:
+        "A place where learning goes beyond classrooms, where curiosity is encouraged, values are nurtured, and every student gets the opportunity to discover their potential.",
+    },
+    visionSummary: {
+      type: String,
+      default:
+        "To provide quality education for everyone and uphold high standards of learning, creating opportunities for individuals and communities to progress.",
+    },
+    visionImage: { type: String, default: "/frames/frame_025.jpg" },
+    missionSummary: {
+      type: String,
+      default:
+        "To provide value-based education that helps students discover their aptitudes, recognize their potential, and develop confidence and creative thinking skills.",
+    },
+    missionImage: { type: String, default: "/frames/frame_055.jpg" },
+    coreValuesList: {
+      type: String,
+      default: "Knowledge, Confidence, Creativity, Inclusivity, Integrity",
+    },
+    campusHighlightImage: { type: String, default: "/frames/frame_045.jpg" },
+    beyondClassroomSubtitle: {
+      type: String,
+      default:
+        "Some of the most meaningful lessons happen outside textbooks. Through participation, collaboration, and shared experiences, students discover new interests and grow with others.",
+    },
+    progressSubtitle: {
+      type: String,
+      default:
+        "Behind every milestone are students who work hard, teachers who guide them, and families who support their journey. We celebrate the academic accomplishments, talents, and contributions that make our school community proud.",
+    },
+    footerTagline: {
+      type: String,
+      default: "Learning with purpose. Growing together. Since 1976.",
+    },
+    footerAbout: {
+      type: String,
+      default:
+        "P.P.M.H.S.S. Kottukkara is an educational institution established in 1976 under Nediyiruppu Muslim Educational Association. We remain committed to quality education, inclusive learning, and the development of responsible individuals.",
     },
   },
   { timestamps: true }

@@ -19,6 +19,13 @@ const DEFAULT_LEGACY = {
   statFacultyLabel: "Faculty",
   statDivisionsValue: "4.5Ac",
   statDivisionsLabel: "Campus",
+  visionSummary:
+    "To provide quality education for everyone and uphold high standards of learning, creating opportunities for individuals and communities to progress.",
+  visionImage: "/frames/frame_025.jpg",
+  missionSummary:
+    "To provide value-based education that helps students discover their aptitudes, recognize their potential, and develop confidence and creative thinking skills.",
+  missionImage: "/frames/frame_055.jpg",
+  coreValuesList: "Knowledge, Confidence, Creativity, Inclusivity, Integrity",
 };
 
 export default function LegacySnapshot() {
@@ -40,13 +47,10 @@ export default function LegacySnapshot() {
     { value: "4.5 Ac", label: "Campus" },
   ];
 
-  const coreValues = [
-    "Knowledge",
-    "Confidence",
-    "Creativity",
-    "Inclusivity",
-    "Integrity",
-  ];
+  const coreValues = (data.coreValuesList || DEFAULT_LEGACY.coreValuesList)
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
 
   return (
     <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
@@ -117,22 +121,26 @@ export default function LegacySnapshot() {
             {/* Vision Card */}
             <Link
               href="/institute/vision-mission"
-              className="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 group shadow-sm"
+              className="relative h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 group shadow-sm hover:shadow-lg transition-all duration-300"
             >
               <Image
-                src="/frames/frame_025.jpg"
+                src={data.visionImage || "/frames/frame_025.jpg"}
                 alt="Our Vision at P.P.M.H.S.S. Kottukkara"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <h3 className="text-base font-bold">Our Vision</h3>
-                <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
-                  To provide quality education for everyone and uphold high
-                  standards of learning, creating opportunities for individuals
-                  and communities to progress.
+              <div className="absolute inset-0 bg-gradient-to-t from-[#021812]/95 via-[#021812]/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                    01 • Vision
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-emerald-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <h3 className="text-lg font-bold tracking-tight">Our Vision</h3>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  {data.visionSummary || DEFAULT_LEGACY.visionSummary}
                 </p>
               </div>
             </Link>
@@ -140,34 +148,51 @@ export default function LegacySnapshot() {
             {/* Mission Card */}
             <Link
               href="/institute/vision-mission"
-              className="relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 group shadow-sm"
+              className="relative h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 group shadow-sm hover:shadow-lg transition-all duration-300"
             >
               <Image
-                src="/frames/frame_055.jpg"
+                src={data.missionImage || "/frames/frame_055.jpg"}
                 alt="Our Mission at P.P.M.H.S.S. Kottukkara"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <h3 className="text-base font-bold">Our Mission</h3>
-                <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
-                  To provide value-based education that helps students discover
-                  their aptitudes, recognize their potential, and develop
-                  confidence and creative thinking skills.
+              <div className="absolute inset-0 bg-gradient-to-t from-[#021812]/95 via-[#021812]/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                    02 • Mission
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-emerald-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <h3 className="text-lg font-bold tracking-tight">Our Mission</h3>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  {data.missionSummary || DEFAULT_LEGACY.missionSummary}
                 </p>
               </div>
             </Link>
 
-            {/* Our Values Solid Green Card */}
-            <div className="h-72 sm:h-80 rounded-2xl bg-[#047835] p-6 sm:p-7 text-white flex flex-col justify-between shadow-sm">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
-                Our Values
-              </span>
-              <ul className="space-y-1.5 text-lg sm:text-xl font-semibold tracking-tight">
-                {coreValues.map((val) => (
-                  <li key={val}>{val}</li>
+            {/* Our Values Architectural Emerald Card */}
+            <div className="h-80 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#047835] p-6 sm:p-7 text-white flex flex-col justify-between shadow-sm border border-emerald-900/20">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200">
+                  03 • Core Values
+                </span>
+                <span className="text-[11px] font-medium text-emerald-200/80">
+                  Est. 1976
+                </span>
+              </div>
+              <ul className="divide-y divide-white/15">
+                {coreValues.map((val, i) => (
+                  <li
+                    key={val}
+                    className="py-2 first:pt-0 last:pb-0 flex items-center justify-between text-base sm:text-lg font-semibold tracking-tight"
+                  >
+                    <span>{val}</span>
+                    <span className="text-[11px] font-mono text-emerald-200/75">
+                      0{i + 1}
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>

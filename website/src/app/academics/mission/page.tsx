@@ -15,6 +15,7 @@ import {
   Sparkles
 } from "lucide-react";
 import AcademicsSubnav from "@/components/ui/AcademicsSubnav";
+import PageHero from "@/components/ui/PageHero";
 import { MISSION_PILLARS, SCHOOL_INFO } from "@/data/schoolData";
 
 export const metadata: Metadata = {
@@ -75,47 +76,17 @@ export default function MissionPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
-      {/* Header Banner with Cinematic Campus Photo Background */}
-      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=2000&q=85"
-            alt="P.P.M.H.S.S. Mission"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#021812] via-[#043324]/88 to-[#021812]/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.25),transparent_70%)]" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs text-slate-300 mb-4">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-400">Academics</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-amber-300 font-semibold">Our Mission</span>
-          </nav>
-
-          <div className="max-w-3xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-300 border border-white/15">
-              <Target className="w-3.5 h-3.5" />
-              Foundational Charter
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-              Our Educational Mission
-            </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-              Guiding 4,500+ young minds through ethical integrity, potential realization, analytical thought, and radical communal harmony.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white">
+      <PageHero
+        title="Our Educational"
+        highlightedText="Mission"
+        subtitle="Guiding 4,500+ young minds through ethical integrity, potential realization, analytical thought, and radical communal harmony."
+        badge="Foundational Charter"
+        breadcrumbs={[
+          { label: "Academics", href: "/academics" },
+          { label: "Our Mission" },
+        ]}
+      />
 
       {/* Shared Academics Navigation Bar */}
       <AcademicsSubnav />

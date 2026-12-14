@@ -9,7 +9,7 @@ import { INSTITUTIONAL_AWARDS, type AwardItem } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
 export default function AwardsPage() {
-  const [awards, setAwards] = useState<AwardItem[]>(INSTITUTIONAL_AWARDS);
+  const [awards, setAwards] = useState<AwardItem[]>([]);
 
   useEffect(() => {
     fetchPublicCollection<AwardItem[]>("/awards", INSTITUTIONAL_AWARDS).then(
@@ -48,31 +48,33 @@ export default function AwardsPage() {
             {awards.map((award, idx) => (
               <div
                 key={award.id || `${award.title}-${idx}`}
-                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-slate-200 hover:border-[#047835]/40 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
-                <div className="h-1 w-full bg-gradient-to-r from-[#064E3B] via-emerald-500 to-amber-400" />
+                <div className="relative w-full h-44 bg-slate-100 overflow-hidden">
+                  <Image
+                    src={award.image}
+                    alt={award.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-[#064E3B] shadow-xs">
+                      {award.category}
+                    </span>
+                    <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-950/75 text-white">
+                      {award.year}
+                    </span>
+                  </div>
+                </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center flex-shrink-0">
-                        <Award className="w-5 h-5" />
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#064E3B] border border-emerald-200/70">
-                          {award.category}
-                        </span>
-                        <span className="text-[11px] font-mono font-bold text-slate-500">
-                          {award.year}
-                        </span>
-                      </div>
-                    </div>
-
-                    <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#064E3B] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#047835] transition-colors leading-snug">
                       {award.title}
                     </h3>
-                    <p className="text-xs font-semibold text-emerald-700 mt-1">
+                    <p className="text-xs font-semibold text-[#047835] mt-1">
                       {award.awardedBy}
                     </p>
                     <p className="text-xs text-slate-600 mt-2 leading-relaxed line-clamp-3">
@@ -80,14 +82,9 @@ export default function AwardsPage() {
                     </p>
                   </div>
 
-                  <div className="relative w-full h-36 rounded-xl overflow-hidden bg-slate-100 border border-slate-100">
-                    <Image
-                      src={award.image}
-                      alt={award.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                  <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                    <Award className="w-3.5 h-3.5 text-amber-600" />
+                    <span>Institutional Honor</span>
                   </div>
                 </div>
               </div>

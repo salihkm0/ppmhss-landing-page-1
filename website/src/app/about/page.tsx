@@ -41,7 +41,7 @@ const DEFAULT_ABOUT_SETTINGS = {
 
 export default function AboutPage() {
   const [aboutSettings, setAboutSettings] = useState(DEFAULT_ABOUT_SETTINGS);
-  const [milestones, setMilestones] = useState(TIMELINE_MILESTONES);
+  const [milestones, setMilestones] = useState<typeof TIMELINE_MILESTONES>([]);
 
   useEffect(() => {
     fetchPublicCollection<Partial<typeof DEFAULT_ABOUT_SETTINGS>>(

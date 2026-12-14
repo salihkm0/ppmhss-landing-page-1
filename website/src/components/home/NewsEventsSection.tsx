@@ -4,17 +4,17 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Calendar, X } from "lucide-react";
-import { NEWS_AND_EVENTS, NewsEventItem } from "@/data/schoolData";
+import { type NewsEventItem } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
 export default function NewsEventsSection() {
   const [selectedNotice, setSelectedNotice] = useState<NewsEventItem | null>(null);
-  const [newsList, setNewsList] = useState<NewsEventItem[]>(NEWS_AND_EVENTS);
+  const [newsList, setNewsList] = useState<NewsEventItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    fetchPublicCollection<NewsEventItem[]>("/news", NEWS_AND_EVENTS).then((data) => {
-      if (data && data.length > 0) setNewsList(data);
+    fetchPublicCollection<NewsEventItem[]>("/news", []).then((data) => {
+      setNewsList(Array.isArray(data) ? data : []);
     });
   }, []);
 

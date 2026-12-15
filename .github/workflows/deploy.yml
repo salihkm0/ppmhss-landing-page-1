@@ -13,10 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Diagnose SSH connection
+      - name: Configure SSH
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
@@ -28,10 +25,46 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
           chmod 600 "$HOME/.ssh/deploy_key"
 
-          echo "Checking private key..."
           ssh-keygen -y -f "$HOME/.ssh/deploy_key" > /dev/null
-          echo "Private key is valid."
 
-          echo "Checking VPS connectivity..."
-          timeout 15 bash -c "</dev/tcp/$VPS_HOST/$VPS_PORT"
-          echo "VPS port is reachable."
+          ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> "$HOME/.ssh/known_hosts"
+
+      - name: Deploy website and backend
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          ssh -i "$HOME/.ssh/deploy_key" \
+            -p "$VPS_PORT" \
+            -o IdentitiesOnly=yes \
+            "$VPS_USER@$VPS_HOST" 'bash -se' <<'REMOTE'
+              set -e
+
+              cd /var/www/ppmhss-landing-page
+
+              echo "Pulling latest GitHub code..."
+              GIT_SSH_COMMAND='ssh -i /root/.ssh/ppmhss_website_deploy -o IdentitiesOnly=yes' git pull --ff-only origin main
+
+              echo "Installing backend dependencies..."
+              cd backend
+              npm install --omit=dev
+
+              echo "Building Next.js frontend..."
+              cd ../website
+              npm install
+              npm run build
+
+              echo "Restarting PPMHSS applications..."
+              pm2 restart ppmhss-website-api
+              pm2 restart ppmhss-website
+
+              echo "Checking backend..."
+              curl -fsS http://127.0.0.1:5001/api/health
+
+              echo
+              echo "Checking frontend..."
+              curl -fsSI http://127.0.0.1:3000
+
+              echo "Deployment completed successfully."
+          REMOTE

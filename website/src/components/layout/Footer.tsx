@@ -47,7 +47,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full overflow-hidden border border-slate-200 bg-white flex-shrink-0">
                 <Image
-                  src="/images/school-logo.jpg"
+                  src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
                   alt="P.P.M.H.S.S. Kottukkara Crest"
                   width={44}
                   height={44}

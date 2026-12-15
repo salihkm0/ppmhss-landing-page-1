@@ -31,7 +31,7 @@ export default function ProductionGate({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 bg-slate-100 border border-slate-300/80 flex-shrink-0">
                 <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
                   <Image
-                    src="/images/school-logo.jpg"
+                    src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
                     alt="P.P.M.H.S.S. Kottukkara Crest"
                     width={40}
                     height={40}

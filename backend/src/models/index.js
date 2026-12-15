@@ -322,7 +322,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     seoGoogleVerification: {
       type: String,
-      default: "",
+      default: "Mc-HQi3R-QVfFB7SJDfDcssVKOhn2x1bbwsH86T6Uck",
     },
   },
   { timestamps: true }

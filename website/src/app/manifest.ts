@@ -12,14 +12,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#064E3B",
     icons: [
       {
-        src: "/images/school-logo.jpg",
+        src: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
         sizes: "192x192",
-        type: "image/jpeg",
+        type: "image/webp",
       },
       {
-        src: "/images/school-logo.jpg",
+        src: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
         sizes: "512x512",
-        type: "image/jpeg",
+        type: "image/webp",
       },
     ],
   };

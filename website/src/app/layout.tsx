@@ -19,10 +19,11 @@ const DEFAULT_SEO = {
     "Panakkad Pookoyathangal Memorial Higher Secondary School (P.P.M.H.S.S. Kottukkara), Malappuram, Kerala. Celebrating 50 golden years of educational service under Nediyiruppu MEA. High School & Higher Secondary streams (Science, Computer Science, Commerce, Humanities).",
   seoKeywords:
     "PPMHSS Kottukkara, Panakkad Pookoyathangal Memorial Higher Secondary School, Kottukkara school, Kondotty schools, Malappuram higher secondary school, Nediyiruppu MEA, School code 18083, DHSE Kerala, KBPE Kerala, Golden Jubilee 1976-2026",
-  seoOgImage: "/images/school-logo.jpg",
+  seoOgImage:
+    "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
   seoSiteUrl:
     process.env.NEXT_PUBLIC_SITE_URL || "https://ppmhsskottukkara.com",
-  seoGoogleVerification: "",
+  seoGoogleVerification: "Mc-HQi3R-QVfFB7SJDfDcssVKOhn2x1bbwsH86T6Uck",
 };
 
 async function fetchSeoSettings() {
@@ -73,9 +74,9 @@ export async function generateMetadata(): Promise<Metadata> {
         "max-video-preview": -1,
       },
     },
-    ...(seo.seoGoogleVerification
-      ? { verification: { google: seo.seoGoogleVerification } }
-      : {}),
+    verification: {
+      google: seo.seoGoogleVerification || DEFAULT_SEO.seoGoogleVerification,
+    },
     keywords,
     authors: [{ name: "P.P.M.H.S.S. Kottukkara" }],
     openGraph: {
@@ -95,9 +96,11 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
     },
     icons: {
-      icon: "/images/school-logo.jpg",
-      shortcut: "/images/school-logo.jpg",
-      apple: "/images/school-logo.jpg",
+      icon: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
+      shortcut:
+        "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
+      apple:
+        "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
     },
   };
 }
@@ -135,8 +138,8 @@ export default function RootLayout({
                   name: "Panakkad Pookoyathangal Memorial Higher Secondary School",
                   alternateName: "P.P.M.H.S.S. Kottukkara",
                   url: "https://ppmhsskottukkara.com",
-                  logo: "https://ppmhsskottukkara.com/images/school-logo.jpg",
-                  image: "https://ppmhsskottukkara.com/images/school-logo.jpg",
+                  logo: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
+                  image: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp",
                   foundingDate: "1976",
                   email: "ppmhss@gmail.com",
                   telephone: "+91-483-2711374",

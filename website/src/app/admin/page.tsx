@@ -1406,7 +1406,7 @@ export default function AdminDashboardPage() {
       <div className="h-16 px-5 border-b border-white/10 flex items-center gap-3 flex-shrink-0">
         <div className="w-9 h-9 rounded-full overflow-hidden bg-white p-0.5 flex-shrink-0">
           <Image
-            src="/images/school-logo.jpg"
+            src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
             alt="P.P.M.H.S.S."
             width={36}
             height={36}

@@ -14,7 +14,7 @@ export default function WebsiteLoading() {
           <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#064E3B] border-r-amber-500 animate-spin" />
           <div className="relative w-16 h-16 rounded-full overflow-hidden bg-white p-1 shadow-md border border-slate-200">
             <Image
-              src="/images/school-logo.jpg"
+              src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
               alt="P.P.M.H.S.S. Kottukkara"
               width={64}
               height={64}

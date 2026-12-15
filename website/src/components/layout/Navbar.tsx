@@ -281,7 +281,7 @@ export default function Navbar() {
               <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full p-0.5 bg-slate-100 border border-slate-300/80 shadow-2xs flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
                 <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
                   <Image
-                    src="/images/school-logo.jpg"
+                    src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
                     alt="P.P.M.H.S.S. Kottukkara Crest"
                     width={40}
                     height={40}
@@ -721,7 +721,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-200 p-0.5 bg-white flex-shrink-0">
                   <Image
-                    src="/images/school-logo.jpg"
+                    src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
                     alt="P.P.M.H.S.S. Crest"
                     width={36}
                     height={36}

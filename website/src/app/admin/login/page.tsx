@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 rounded-full overflow-hidden border border-emerald-200 bg-white p-0.5 flex-shrink-0">
             <Image
-              src="/images/school-logo.jpg"
+              src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797238051080-2caba5199312.webp"
               alt="P.P.M.H.S.S. Crest"
               width={48}
               height={48}

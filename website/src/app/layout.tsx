@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import ProductionGate from "@/components/layout/ProductionGate";
 
 export const viewport: Viewport = {
   themeColor: "#064E3B",
@@ -163,10 +164,12 @@ export default function RootLayout({
             }),
           }}
         />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <ProductionGate isProduction={process.env.NODE_ENV === "production"}>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </ProductionGate>
       </body>
     </html>
   );

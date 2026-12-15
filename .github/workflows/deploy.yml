@@ -60,11 +60,14 @@ jobs:
               pm2 restart ppmhss-website
 
               echo "Checking backend..."
-              curl -fsS http://127.0.0.1:5056/api/health
+              curl --retry 5 --retry-delay 2 --retry-connrefused \
+                -fsS http://127.0.0.1:5056/api/health
 
               echo
               echo "Checking frontend..."
-              curl -fsSI http://127.0.0.1:3000
+              curl --retry 5 --retry-delay 2 --retry-connrefused \
+                -fsSI http://127.0.0.1:3000
 
+              echo
               echo "Deployment completed successfully."
           REMOTE

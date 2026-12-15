@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Calendar, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { type NewsEventItem } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
@@ -24,6 +24,12 @@ export default function NewsEventsSection() {
   const handleNext = useCallback(() => {
     if (featured.length > 1) {
       setActiveIndex((prev) => (prev + 1) % featured.length);
+    }
+  }, [featured.length]);
+
+  const handlePrev = useCallback(() => {
+    if (featured.length > 1) {
+      setActiveIndex((prev) => (prev - 1 + featured.length) % featured.length);
     }
   }, [featured.length]);
 
@@ -94,22 +100,42 @@ export default function NewsEventsSection() {
                   </div>
                 </div>
 
-                {/* Subtle Dots */}
+                {/* Controls & Dots */}
                 {featured.length > 1 && (
-                  <div className="flex items-center justify-center gap-1.5 pt-1">
-                    {featured.map((_, idx) => (
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="flex items-center gap-1.5">
+                      {featured.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveIndex(idx)}
+                          aria-label={`View news ${idx + 1}`}
+                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                            idx === activeIndex
+                              ? "w-5 bg-[#047835]"
+                              : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-1.5">
                       <button
-                        key={idx}
                         type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        aria-label={`View news ${idx + 1}`}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          idx === activeIndex
-                            ? "w-5 bg-[#047835]"
-                            : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                        }`}
-                      />
-                    ))}
+                        onClick={handlePrev}
+                        aria-label="Previous news slide"
+                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Next news slide"
+                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

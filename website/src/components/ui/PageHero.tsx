@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { fetchPublicCollection } from "@/lib/api";
 import { type GalleryItem } from "@/data/schoolData";
 
@@ -229,6 +229,38 @@ export default function PageHero({
     return () => clearInterval(timer);
   }, [slides.length]);
 
+  const prevHeroSlide = () => {
+    if (slides.length <= 1) return;
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const nextHeroSlide = () => {
+    if (slides.length <= 1) return;
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const HeroSlideArrows = () =>
+    slides.length > 1 ? (
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={prevHeroSlide}
+          aria-label="Previous slide"
+          className="w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white border border-white/20 flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={nextHeroSlide}
+          aria-label="Next slide"
+          className="w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white border border-white/20 flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    ) : null;
+
   const BreadcrumbNav = ({
     dark = false,
     centered = false,
@@ -321,6 +353,24 @@ export default function PageHero({
               </div>
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+            {slides.length > 1 && (
+              <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-2.5">
+                <div className="flex items-center gap-1">
+                  {slides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === activeSlide ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <HeroSlideArrows />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -369,6 +419,11 @@ export default function PageHero({
                   />
                 </div>
               ))}
+              {slides.length > 1 && (
+                <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2">
+                  <HeroSlideArrows />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -425,18 +480,21 @@ export default function PageHero({
                     P.P.M.H.S.S. Kottukkara
                   </span>
                   {slides.length > 1 && (
-                    <div className="flex items-center gap-1">
-                      {slides.map((_, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setActiveSlide(idx)}
-                          aria-label={`Slide ${idx + 1}`}
-                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                            idx === activeSlide ? "w-4 bg-white" : "w-1.5 bg-white/50"
-                          }`}
-                        />
-                      ))}
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1">
+                        {slides.map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActiveSlide(idx)}
+                            aria-label={`Slide ${idx + 1}`}
+                            className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                              idx === activeSlide ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <HeroSlideArrows />
                     </div>
                   )}
                 </div>
@@ -526,20 +584,23 @@ export default function PageHero({
             </div>
 
             {slides.length > 1 && (
-              <div className="flex items-center gap-1.5 self-end">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveSlide(idx)}
-                    aria-label={`Hero slide ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === activeSlide
-                        ? "w-5 bg-white"
-                        : "w-1.5 bg-white/45 hover:bg-white/75"
-                    }`}
-                  />
-                ))}
+              <div className="flex items-center gap-2.5 self-end">
+                <div className="flex items-center gap-1.5">
+                  {slides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Hero slide ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === activeSlide
+                          ? "w-5 bg-white"
+                          : "w-1.5 bg-white/45 hover:bg-white/75"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <HeroSlideArrows />
               </div>
             )}
           </div>

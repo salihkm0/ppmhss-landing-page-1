@@ -10,7 +10,7 @@ const DEFAULT_LEGACY = {
   legacyHeading: "Five decades of learning, growth and community.",
   legacyParagraph1:
     "Founded under the Nediyiruppu Muslim Educational Association in 1976, P.P.M.H.S.S. Kottukkara provides quality, government-aided education to over 4,500 students across High School and Higher Secondary sections.",
-  legacyImage: "/frames/frame_001.jpg",
+  legacyImage: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356607834-0fe1818c415e.webp",
   statYearsValue: "50+",
   statYearsLabel: "Years of Heritage",
   statStudentsValue: "4,500+",
@@ -21,10 +21,10 @@ const DEFAULT_LEGACY = {
   statDivisionsLabel: "Campus",
   visionSummary:
     "To provide quality education for everyone and uphold high standards of learning, creating opportunities for individuals and communities to progress.",
-  visionImage: "/frames/frame_025.jpg",
+  visionImage: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356631067-f8e79f982504.webp",
   missionSummary:
     "To provide value-based education that helps students discover their aptitudes, recognize their potential, and develop confidence and creative thinking skills.",
-  missionImage: "/frames/frame_055.jpg",
+  missionImage: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356596061-b9bca1f269c3.webp",
   coreValuesList: "Knowledge, Confidence, Creativity, Inclusivity, Integrity",
 };
 
@@ -36,7 +36,18 @@ export default function LegacySnapshot() {
       "/settings",
       DEFAULT_LEGACY
     ).then((res) => {
-      if (res) setData((prev) => ({ ...prev, ...res }));
+      if (res) {
+        const sanitized = { ...res };
+        if (
+          !sanitized.legacyImage ||
+          sanitized.legacyImage.includes("ppmhsskottukkara.com/wp-content")
+        ) {
+          delete sanitized.legacyImage;
+        }
+        if (!sanitized.visionImage) delete sanitized.visionImage;
+        if (!sanitized.missionImage) delete sanitized.missionImage;
+        setData((prev) => ({ ...prev, ...sanitized }));
+      }
     });
   }, []);
 
@@ -82,11 +93,17 @@ export default function LegacySnapshot() {
           {/* Wide Rounded Campus Photo */}
           <div className="relative w-full h-52 sm:h-72 md:h-80 lg:h-[420px] rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
             <Image
-              src={data.legacyImage || "/frames/frame_001.jpg"}
+              src={data.legacyImage || DEFAULT_LEGACY.legacyImage}
               alt="P.P.M.H.S.S. Kottukkara Campus"
               fill
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover"
+              onError={() =>
+                setData((prev) => ({
+                  ...prev,
+                  legacyImage: DEFAULT_LEGACY.legacyImage,
+                }))
+              }
             />
           </div>
 
@@ -124,11 +141,17 @@ export default function LegacySnapshot() {
               className="relative h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 group shadow-sm hover:shadow-lg transition-all duration-300"
             >
               <Image
-                src={data.visionImage || "/frames/frame_025.jpg"}
+                src={data.visionImage || DEFAULT_LEGACY.visionImage}
                 alt="Our Vision at P.P.M.H.S.S. Kottukkara"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
+                onError={() =>
+                  setData((prev) => ({
+                    ...prev,
+                    visionImage: DEFAULT_LEGACY.visionImage,
+                  }))
+                }
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#021812]/95 via-[#021812]/45 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white space-y-1.5">
@@ -151,11 +174,17 @@ export default function LegacySnapshot() {
               className="relative h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 group shadow-sm hover:shadow-lg transition-all duration-300"
             >
               <Image
-                src={data.missionImage || "/frames/frame_055.jpg"}
+                src={data.missionImage || DEFAULT_LEGACY.missionImage}
                 alt="Our Mission at P.P.M.H.S.S. Kottukkara"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
+                onError={() =>
+                  setData((prev) => ({
+                    ...prev,
+                    missionImage: DEFAULT_LEGACY.missionImage,
+                  }))
+                }
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#021812]/95 via-[#021812]/45 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white space-y-1.5">

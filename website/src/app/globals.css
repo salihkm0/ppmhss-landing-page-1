@@ -3289,6 +3289,9 @@
     .sm\:top-\[76px\] {
       top: 76px;
     }
+    .sm\:right-4 {
+      right: calc(var(--spacing) * 4);
+    }
     .sm\:right-6 {
       right: calc(var(--spacing) * 6);
     }
@@ -3297,6 +3300,9 @@
     }
     .sm\:right-12 {
       right: calc(var(--spacing) * 12);
+    }
+    .sm\:bottom-4 {
+      bottom: calc(var(--spacing) * 4);
     }
     .sm\:bottom-6 {
       bottom: calc(var(--spacing) * 6);

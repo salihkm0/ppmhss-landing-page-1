@@ -897,6 +897,31 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleMediaLibraryUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setUploadingField("mediaLibrary");
+    let uploadedCount = 0;
+    try {
+      for (const file of Array.from(files)) {
+        await uploadMediaFile(file, "media");
+        uploadedCount += 1;
+      }
+      showToast(
+        uploadedCount === 1
+          ? "Uploaded to AWS S3!"
+          : `Uploaded ${uploadedCount} files to AWS S3!`
+      );
+      await loadMediaLibrary();
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Upload to AWS S3 failed");
+      if (uploadedCount > 0) {
+        await loadMediaLibrary();
+      }
+    } finally {
+      setUploadingField(null);
+    }
+  };
+
   const openMediaPicker = (fieldName: string) => {
     setPickerTargetField(fieldName);
     setPickerFilterType(fieldName === "fileUrl" ? "pdf" : "all");
@@ -2082,6 +2107,29 @@ export default function AdminDashboardPage() {
                       {t === "pdf" ? "PDFs" : t === "all" ? "All" : `${t}s`}
                     </button>
                   ))}
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#064E3B] hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors">
+                    {uploadingField === "mediaLibrary" ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {uploadingField === "mediaLibrary"
+                        ? "Uploading..."
+                        : "Upload to AWS S3"}
+                    </span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*,video/*,application/pdf,.pdf"
+                      disabled={uploadingField !== null}
+                      onChange={(e) => {
+                        handleMediaLibraryUpload(e.target.files);
+                        e.target.value = "";
+                      }}
+                      className="hidden"
+                    />
+                  </label>
                   <button
                     type="button"
                     onClick={loadMediaLibrary}

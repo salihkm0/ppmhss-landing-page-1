@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { type LeadershipMessage } from "@/data/schoolData";
 import { fetchPublicCollection } from "@/lib/api";
 
@@ -24,6 +24,12 @@ export default function LeadershipSection() {
   const nextLeader = useCallback(() => {
     if (leaders.length > 1) {
       setSlideIndex((prev) => (prev + 1) % leaders.length);
+    }
+  }, [leaders.length]);
+
+  const prevLeader = useCallback(() => {
+    if (leaders.length > 1) {
+      setSlideIndex((prev) => (prev - 1 + leaders.length) % leaders.length);
     }
   }, [leaders.length]);
 
@@ -87,22 +93,40 @@ export default function LeadershipSection() {
           </div>
         )}
 
-        {/* Dots */}
+        {/* Controls & Dots */}
         {leaders.length > 1 && (
-          <div className="flex items-center justify-center gap-1.5 mt-10">
-            {leaders.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setSlideIndex(idx)}
-                aria-label={`View quote ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === slideIndex
-                    ? "w-5 bg-[#047835]"
-                    : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
-            ))}
+          <div className="flex items-center justify-center gap-4 mt-10">
+            <button
+              type="button"
+              onClick={prevLeader}
+              aria-label="Previous leadership quote"
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5">
+              {leaders.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`View quote ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    idx === slideIndex
+                      ? "w-5 bg-[#047835]"
+                      : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={nextLeader}
+              aria-label="Next leadership quote"
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         )}
       </div>

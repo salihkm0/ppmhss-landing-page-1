@@ -201,7 +201,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     legacyImage: {
       type: String,
-      default: "https://ppmhsskottukkara.com/wp-content/uploads/2018/06/WhatsApp-Image-2018-06-09-at-5.02.13-PM-768x363.jpeg",
+      default: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356607834-0fe1818c415e.webp",
     },
     legacyAlumniCount: { type: String, default: "45,000+" },
     legacyBannerTitle: {
@@ -259,13 +259,19 @@ const siteSettingsSchema = new mongoose.Schema(
       default:
         "To provide quality education for everyone and uphold high standards of learning, creating opportunities for individuals and communities to progress.",
     },
-    visionImage: { type: String, default: "/frames/frame_025.jpg" },
+    visionImage: {
+      type: String,
+      default: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356631067-f8e79f982504.webp",
+    },
     missionSummary: {
       type: String,
       default:
         "To provide value-based education that helps students discover their aptitudes, recognize their potential, and develop confidence and creative thinking skills.",
     },
-    missionImage: { type: String, default: "/frames/frame_055.jpg" },
+    missionImage: {
+      type: String,
+      default: "https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356596061-b9bca1f269c3.webp",
+    },
     coreValuesList: {
       type: String,
       default: "Knowledge, Confidence, Creativity, Inclusivity, Integrity",

@@ -1,51 +1,19 @@
-
-name: Deploy PPMHSS Website
-
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
-jobs:
-  deploy:
-    name: Deploy to Hostinger VPS
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Configure SSH
+      - name: Diagnose SSH connection
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${{ secrets.VPS_PORT }}" -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
 
-      - name: Deploy website and backend
-        run: |
-          ssh -i ~/.ssh/deploy_key \
-            -p "${{ secrets.VPS_PORT }}" \
-            -o IdentitiesOnly=yes \
-            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
-            'set -e
-             cd /var/www/ppmhss-landing-page
-             git pull origin main
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
 
-             cd backend
-             npm install --omit=dev
-             cd ..
+          echo "Checking private key..."
+          ssh-keygen -y -f "$HOME/.ssh/deploy_key" > /dev/null
+          echo "Private key is valid."
 
-             cd website
-             npm install
-             npm run build
-             cd ..
-
-             pm2 restart ppmhss-website-api
-             pm2 restart ppmhss-website
-
-             echo "PPMHSS deployment completed successfully"
-            '
+          echo "Checking VPS connectivity..."
+          timeout 15 bash -c "</dev/tcp/$VPS_HOST/$VPS_PORT"
+          echo "VPS port is reachable."

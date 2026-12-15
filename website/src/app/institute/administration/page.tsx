@@ -67,7 +67,7 @@ export default function AdministrationPage() {
   const secretary = leaders.find((l) => l.id === "secretary" || l.role?.toLowerCase().includes("secretary")) || leaders[1];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="School Administration &"
         highlightedText="PTA Governance"
@@ -97,7 +97,7 @@ export default function AdministrationPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Manager Card */}
             {manager && (
-              <div className="rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
+              <div className="rounded-2xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 border-2 border-emerald-100 shadow-sm">
                     <Image
@@ -127,7 +127,7 @@ export default function AdministrationPage() {
 
             {/* Principal Card */}
             {principal && (
-              <div className="rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
+              <div className="rounded-2xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 border-2 border-emerald-100 shadow-sm">
                     <Image
@@ -157,7 +157,7 @@ export default function AdministrationPage() {
 
             {/* Headmaster Card */}
             {headmaster && (
-              <div className="rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
+              <div className="rounded-2xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 border-2 border-emerald-100 shadow-sm">
                     <Image
@@ -187,7 +187,7 @@ export default function AdministrationPage() {
 
             {/* General Secretary Card */}
             {secretary && (
-              <div className="rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
+              <div className="rounded-2xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 border-2 border-emerald-100 shadow-sm">
                     <Image

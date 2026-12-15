@@ -70,7 +70,7 @@ export default function PortalsPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="School Login Portals &"
         highlightedText="Digital ERP Hub"
@@ -79,16 +79,16 @@ export default function PortalsPage() {
       />
 
       {/* Main Login Interface */}
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left 7 Cols: School Login Gateways */}
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 uppercase tracking-wider">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#047835]">
                   Institutional Portals
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
                   P.P.M.H.S.S. Login Gateways
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -104,10 +104,10 @@ export default function PortalsPage() {
                   return (
                     <div
                       key={portal.title}
-                      className={`p-6 rounded-3xl bg-white border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${
+                      className={`p-5 sm:p-6 rounded-2xl bg-white border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                         isLive
-                          ? "border-emerald-300 shadow-sm hover:shadow-lg"
-                          : "border-slate-200/90 opacity-90"
+                          ? "border-emerald-300 shadow-xs hover:shadow-md"
+                          : "border-slate-200 opacity-90"
                       }`}
                     >
                       <div className="flex items-start gap-4">

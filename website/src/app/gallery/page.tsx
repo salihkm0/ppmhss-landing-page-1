@@ -106,7 +106,7 @@ export default function GalleryPage() {
   }, [activePhotoIndex, handleClose, handlePrev, handleNext]);
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
+    <div className="bg-white min-h-screen">
       <PageHero
         title="Life at P.P.M.H.S.S."
         highlightedText="Kottukkara"

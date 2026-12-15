@@ -51,7 +51,7 @@ export default function HighSchoolPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="High School Section"
         highlightedText="(Classes VIII to X)"
@@ -105,7 +105,7 @@ export default function HighSchoolPage() {
             {hsFacilities.map((fac, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex-col ${
+                className={`rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex-col ${
                   idx >= 2 ? "hidden md:flex" : "flex"
                 }`}
               >

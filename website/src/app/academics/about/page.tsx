@@ -68,7 +68,7 @@ export default function AboutAcademicsPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Academic Curricula &"
         highlightedText="Streams"
@@ -104,7 +104,7 @@ export default function AboutAcademicsPage() {
               <div
                 key={stream.id}
                 id={stream.id}
-                className="scroll-mt-28 rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+                className="scroll-mt-28 rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                   {/* Left Column: Stream Dummy Photo (4 cols) */}
@@ -218,7 +218,7 @@ export default function AboutAcademicsPage() {
             {clubs.map((club) => (
               <div
                 key={club.name}
-                className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">

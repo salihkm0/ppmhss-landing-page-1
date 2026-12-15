@@ -44,7 +44,7 @@ export default function HighSchoolFacilitiesPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="High School"
         highlightedText="Facilities"
@@ -80,7 +80,7 @@ export default function HighSchoolFacilitiesPage() {
             {hsFacilities.map((fac, idx) => (
               <div
                 key={idx}
-                className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col"
+                className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col"
               >
                 <div className="relative w-full h-52 sm:h-60 overflow-hidden bg-slate-100">
                   <Image

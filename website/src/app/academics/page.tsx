@@ -25,6 +25,11 @@ const HIGH_SCHOOL_PILLARS = [
 
 export default function AcademicsHubPage() {
   const [streams, setStreams] = useState<StreamRecord[]>([]);
+  const [pageHero, setPageHero] = useState<{
+    title?: string;
+    subtitle?: string;
+    heroImages?: string[];
+  } | null>(null);
 
   useEffect(() => {
     fetchPublicCollection<StreamRecord[]>(
@@ -32,6 +37,12 @@ export default function AcademicsHubPage() {
       []
     ).then((data) => {
       setStreams(Array.isArray(data) ? data : []);
+    });
+    fetchPublicCollection<{ title?: string; subtitle?: string; heroImages?: string[] }[]>(
+      "/pages?slug=/academics",
+      []
+    ).then((res) => {
+      if (Array.isArray(res) && res.length > 0) setPageHero(res[0]);
     });
   }, []);
 
@@ -41,7 +52,7 @@ export default function AcademicsHubPage() {
         {/* Contained Rounded Dark-Emerald Hero Banner */}
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#062317] text-white min-h-[340px] sm:min-h-[380px] flex items-center shadow-lg">
           <Image
-            src="/frames-labs/frame_001.jpg"
+            src={pageHero?.heroImages?.[0] || "/frames-labs/frame_001.jpg"}
             alt="Academic Programmes at P.P.M.H.S.S. Kottukkara"
             fill
             priority
@@ -52,16 +63,14 @@ export default function AcademicsHubPage() {
 
           <div className="relative z-10 p-7 sm:p-12 max-w-2xl space-y-4">
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
-              Academic programmes
+              {pageHero?.title || "Academic programmes"}
             </h1>
             <p className="text-sm sm:text-base font-medium text-emerald-200">
               Strong foundations. Meaningful futures.
             </p>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              We believe education should prepare students not only for
-              examinations, but also for the opportunities and challenges ahead.
-              Explore the pathways that help students build knowledge,
-              strengthen their abilities, and learn with confidence.
+              {pageHero?.subtitle ||
+                "We believe education should prepare students not only for examinations, but also for the opportunities and challenges ahead. Explore the pathways that help students build knowledge, strengthen their abilities, and learn with confidence."}
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link

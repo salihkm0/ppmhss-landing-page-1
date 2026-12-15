@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function ScholarshipsPage() {
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Student Scholarships &"
         highlightedText="Financial Endowments"
@@ -52,7 +52,7 @@ export default function ScholarshipsPage() {
             {SCHOLARSHIPS_LIST.map((sch) => (
               <div
                 key={sch.id}
-                className="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-7 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -114,7 +114,7 @@ export default function ScholarshipsPage() {
           </div>
 
           {/* Scholarship Application Assistance Desk */}
-          <div className="mt-14 p-8 rounded-3xl bg-emerald-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+          <div className="mt-14 p-8 rounded-2xl bg-emerald-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
             <div className="space-y-2">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                 School Facilitation Desk

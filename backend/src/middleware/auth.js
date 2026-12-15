@@ -21,6 +21,8 @@ const ALL_SECTIONS = [
   "faqs",
   "inquiries",
   "governance",
+  "pages",
+  "notices",
 ];
 
 function buildRules(sectionKeys, actions = { view: true, add: true, edit: true, delete: true }) {

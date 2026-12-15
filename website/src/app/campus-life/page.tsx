@@ -56,7 +56,7 @@ export default function CampusLifeHubPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Vibrant Campus Life &"
         highlightedText="Student Culture"
@@ -83,7 +83,7 @@ export default function CampusLifeHubPage() {
               <Link
                 key={idx}
                 href={sec.href}
-                className="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-100">

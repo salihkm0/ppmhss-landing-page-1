@@ -30,7 +30,7 @@ export default function HolidayWorksheetsPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Vacation Worksheets &"
         highlightedText="Holiday Learning"
@@ -45,17 +45,17 @@ export default function HolidayWorksheetsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Vacation Periods Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-            <div className="p-6 rounded-3xl bg-amber-50/60 border border-amber-200">
+            <div className="p-6 rounded-2xl bg-amber-50/60 border border-amber-200">
               <span className="text-xl">☀️</span>
               <h3 className="text-lg font-bold text-slate-900 mt-2">Summer Vacation (April–May)</h3>
               <p className="text-xs text-slate-600 mt-1">Interdisciplinary creative learning, reading logs, and basic science home kits.</p>
             </div>
-            <div className="p-6 rounded-3xl bg-emerald-50/60 border border-emerald-200">
+            <div className="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200">
               <span className="text-xl">🌾</span>
               <h3 className="text-lg font-bold text-slate-900 mt-2">Onam Holidays (Aug–Sept)</h3>
               <p className="text-xs text-slate-600 mt-1">First terminal revision capsules covering core mathematics and language skills.</p>
             </div>
-            <div className="p-6 rounded-3xl bg-teal-50/60 border border-teal-200">
+            <div className="p-6 rounded-2xl bg-teal-50/60 border border-teal-200">
               <span className="text-xl">❄️</span>
               <h3 className="text-lg font-bold text-slate-900 mt-2">Christmas Break (December)</h3>
               <p className="text-xs text-slate-600 mt-1">Targeted board model problem sets for SSLC and Higher Secondary candidates.</p>
@@ -75,7 +75,7 @@ export default function HolidayWorksheetsPage() {
             {worksheets.map((hw, idx) => (
               <div
                 key={hw._id || hw.id || idx}
-                className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">

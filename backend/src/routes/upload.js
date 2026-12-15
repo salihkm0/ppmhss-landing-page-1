@@ -330,8 +330,8 @@ router.get("/library", requireAuth, async (req, res) => {
       NewsEvent.find({}, "image title createdAt"),
       Award.find({}, "image title createdAt"),
       GalleryItem.find({}, "image title createdAt"),
-      LeadershipMessage.find({}, "photo name createdAt"),
-      Faculty.find({}, "photo name createdAt"),
+      LeadershipMessage.find({}, "image name createdAt"),
+      Faculty.find({}, "image name createdAt"),
       Facility.find({}, "image title createdAt"),
       ResourceItem.find({}, "fileUrl title createdAt"),
       AlumniProfile.find({}, "photo name createdAt"),
@@ -386,25 +386,53 @@ router.delete("/library", requireAuth, requireUploadPermission, async (req, res)
     /^\/+|\/+$/g,
     ""
   );
-  const key = String(req.body?.key || req.query.key || "");
+  const rawKey = String(req.query.key || req.body?.key || "").trim();
 
-  if (!key) {
+  if (!rawKey) {
     return res.status(400).json({ error: "Invalid S3 object key." });
   }
 
-  try {
-    if (bucket && key.startsWith(`${basePath}/`)) {
-      await s3Client
-        .send(new DeleteObjectCommand({ Bucket: bucket, Key: key }))
-        .catch(() => {});
+  // Extract clean S3 object key whether caller passed a key or full CloudFront/S3 URL
+  let s3Key = decodeURIComponent(rawKey).replace(/^\/+/, "");
+  if (s3Key.startsWith("http://") || s3Key.startsWith("https://")) {
+    const idx = s3Key.indexOf(`${basePath}/`);
+    if (idx !== -1) {
+      s3Key = s3Key.slice(idx).split("?")[0];
     }
-    await MediaAsset.deleteOne({ key });
+  }
+
+  try {
+    const isS3Object =
+      Boolean(bucket) &&
+      !s3Key.startsWith("http://") &&
+      !s3Key.startsWith("https://") &&
+      (s3Key.startsWith(`${basePath}/`) || !rawKey.startsWith("http"));
+
+    if (isS3Object) {
+      await s3Client.send(new DeleteObjectCommand({ Bucket: bucket, Key: s3Key }));
+    }
+
+    const escaped = s3Key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const matchRegex = new RegExp(escaped);
+
+    await Promise.all([
+      MediaAsset.deleteMany({ $or: [{ key: s3Key }, { key: rawKey }, { url: matchRegex }] }),
+      GalleryItem.deleteMany({ image: matchRegex }),
+      NewsEvent.updateMany({ image: matchRegex }, { $set: { image: "" } }),
+      Award.updateMany({ image: matchRegex }, { $set: { image: "" } }),
+      LeadershipMessage.updateMany({ image: matchRegex }, { $set: { image: "" } }),
+      Faculty.updateMany({ image: matchRegex }, { $set: { image: "" } }),
+      Facility.updateMany({ image: matchRegex }, { $set: { image: "" } }),
+      ResourceItem.updateMany({ fileUrl: matchRegex }, { $set: { fileUrl: "" } }),
+      AlumniProfile.updateMany({ photo: matchRegex }, { $set: { photo: "" } }),
+    ]);
+
     await logAudit(req, {
       action: "DELETE",
       section: "media-library",
-      targetLabel: key.split("/").pop() || key,
+      targetLabel: s3Key.split("/").pop() || s3Key,
     });
-    res.json({ ok: true, key });
+    res.json({ ok: true, key: s3Key });
   } catch (err) {
     console.error("S3 delete error:", err);
     res.status(500).json({ error: err.message || "Failed to delete S3 object." });

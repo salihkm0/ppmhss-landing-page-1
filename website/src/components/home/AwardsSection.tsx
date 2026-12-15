@@ -58,8 +58,8 @@ export default function AwardsSection() {
   }, []);
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+    <section className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20 lg:space-y-24">
         {/* Beyond the Classroom Split */}
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -88,7 +88,7 @@ export default function AwardsSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="relative h-72 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
+              <div className="relative h-56 sm:h-72 lg:h-96 w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
                 <Image
                   src={settings.campusHighlightImage || "/frames/frame_045.jpg"}
                   alt="Co-curricular and campus life at P.P.M.H.S.S. Kottukkara"

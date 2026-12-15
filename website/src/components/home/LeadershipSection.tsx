@@ -34,20 +34,20 @@ export default function LeadershipSection() {
   }, [nextLeader, leaders.length, activeLeader]);
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
+    <section className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-100">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-10">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-6 sm:mb-10">
           Words that guide us
         </p>
 
         {current && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-12 items-center">
             {/* Quote & Author on Left */}
-            <div className="md:col-span-7 space-y-6">
-              <div className="text-5xl font-serif text-[#047835] leading-none select-none">
+            <div className="md:col-span-7 space-y-4 sm:space-y-6 order-2 md:order-1">
+              <div className="text-4xl sm:text-5xl font-serif text-[#047835] leading-none select-none">
                 &ldquo;
               </div>
-              <blockquote className="text-lg sm:text-2xl font-medium text-slate-800 leading-relaxed -mt-2">
+              <blockquote className="text-base sm:text-xl lg:text-2xl font-medium text-slate-800 leading-relaxed -mt-2">
                 {current.shortQuote}
               </blockquote>
 
@@ -72,9 +72,9 @@ export default function LeadershipSection() {
               </div>
             </div>
 
-            {/* Clean Portrait on Right */}
-            <div className="md:col-span-5 flex justify-center md:justify-end">
-              <div className="relative w-60 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
+            {/* Clean Portrait on Right (top on mobile) */}
+            <div className="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2">
+              <div className="relative w-48 h-52 sm:w-64 sm:h-68 lg:w-72 lg:h-72 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
                 <Image
                   src={current.image}
                   alt={current.name}

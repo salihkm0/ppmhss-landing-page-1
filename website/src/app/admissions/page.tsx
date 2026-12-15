@@ -65,7 +65,7 @@ export default function AdmissionsPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Admissions 2026–2027"
         highlightedText="Join Our 50-Year Legacy"
@@ -225,7 +225,7 @@ export default function AdmissionsPage() {
       </section>
 
       {/* Fee Structure Section */}
-      <section className="py-16 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="py-16 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 uppercase tracking-wider">
@@ -283,7 +283,7 @@ export default function AdmissionsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Online Enquiry Form */}
-            <div className="lg:col-span-6 bg-slate-50 p-7 sm:p-8 rounded-3xl border border-slate-200">
+            <div className="lg:col-span-6 bg-slate-50 p-7 sm:p-8 rounded-2xl border border-slate-200">
               <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider">
                 Online Registration
               </span>

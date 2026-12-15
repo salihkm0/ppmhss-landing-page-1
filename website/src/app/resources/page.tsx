@@ -60,7 +60,7 @@ export default function ResourcesHubPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Academic Resources &"
         highlightedText="Digital Downloads"
@@ -89,7 +89,7 @@ export default function ResourcesHubPage() {
                 <Link
                   key={idx}
                   href={cat.href}
-                  className="group p-8 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                  className="group p-8 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">

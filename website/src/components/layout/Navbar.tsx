@@ -86,6 +86,18 @@ export default function Navbar() {
     setActiveDropdown(null);
   }, [pathname]);
 
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   // Robust hover handlers with 200ms grace buffer
   const handleMouseEnter = (menuKey: string) => {
     if (closeTimeoutRef.current) {
@@ -263,10 +275,10 @@ export default function Navbar() {
             {/* School Crest & Identity */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 group text-left min-w-0 select-none flex-shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 group text-left min-w-0 select-none"
               aria-label="PPMHSS Kottukkara - Home"
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 bg-slate-100 border border-slate-300/80 shadow-2xs flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
+              <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full p-0.5 bg-slate-100 border border-slate-300/80 shadow-2xs flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
                 <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
                   <Image
                     src="/images/school-logo.jpg"
@@ -281,14 +293,14 @@ export default function Navbar() {
 
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base sm:text-lg font-black tracking-tight text-[#064E3B] leading-none">
+                  <span className="text-sm sm:text-lg font-black tracking-tight text-[#064E3B] leading-none truncate">
                     P.P.M.H.S.S.
                   </span>
                   <span className="hidden xl:inline-flex text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                     Estd. 1976
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
                   Kottukkara
                 </span>
               </div>
@@ -654,7 +666,7 @@ export default function Navbar() {
               {/* Portals Button */}
               <Link
                 href="/portals"
-                className={`hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
+                className={`hidden xl:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
                   pathname === "/portals"
                     ? "bg-[#064E3B] text-white shadow-xs"
                     : "bg-slate-100 hover:bg-slate-200 text-slate-800"
@@ -668,7 +680,7 @@ export default function Navbar() {
               {/* Admissions Primary Button */}
               <Link
                 href="/admissions"
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-xs bg-[#064E3B] hover:bg-emerald-700 text-white shadow-xs hover:shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-xs bg-[#064E3B] hover:bg-emerald-700 text-white shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap group"
               >
                 <span>Admissions 2026</span>
                 <ArrowRight className="w-3 h-3 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
@@ -680,12 +692,12 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isMobileMenuOpen}
-                className="lg:hidden p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
               >
                 {isMobileMenuOpen ? (
-                  <X className="w-5 h-5 text-slate-900" />
+                  <X className="w-4 h-4 text-slate-900" />
                 ) : (
-                  <Menu className="w-5 h-5 text-slate-900" />
+                  <Menu className="w-4 h-4 text-slate-900" />
                 )}
               </button>
             </div>
@@ -701,179 +713,269 @@ export default function Navbar() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-y-0 right-0 w-[88vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-hidden"
             aria-label="Mobile Navigation"
           >
-            <div>
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full overflow-hidden border border-slate-200 p-0.5 bg-white">
-                    <Image
-                      src="/images/school-logo.jpg"
-                      alt="P.P.M.H.S.S. Crest"
-                      width={40}
-                      height={40}
-                      className="object-contain rounded-full"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#064E3B]">
-                      P.P.M.H.S.S.
-                    </h3>
-                    <p className="text-[11px] text-slate-500 font-medium">
-                      Kottukkara • Estd. 1976
-                    </p>
-                  </div>
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-white flex-shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-200 p-0.5 bg-white flex-shrink-0">
+                  <Image
+                    src="/images/school-logo.jpg"
+                    alt="P.P.M.H.S.S. Crest"
+                    width={36}
+                    height={36}
+                    className="object-contain rounded-full"
+                  />
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-black text-[#064E3B] leading-tight truncate">
+                    P.P.M.H.S.S.
+                  </h3>
+                  <p className="text-[11px] text-slate-500 font-semibold truncate">
+                    Kottukkara • Estd. 1976
+                  </p>
+                </div>
               </div>
 
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Scrollable Drawer Body */}
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+              {/* Quick Search Trigger */}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+              >
+                <Search className="w-3.5 h-3.5 text-[#064E3B] flex-shrink-0" />
+                <span>Search pages, faculty, news...</span>
+              </button>
+
               {/* Mobile Accordion Nav Links */}
-              <nav className="mt-5 space-y-1.5 text-sm">
+              <nav className="space-y-1.5 text-sm">
                 <Link
                   href="/"
-                  className={`block px-4 py-2.5 rounded-xl font-semibold transition-colors ${
-                    pathname === "/" ? "bg-[#064E3B] text-white" : "text-slate-800 hover:bg-slate-50"
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-[13px] transition-colors ${
+                    pathname === "/"
+                      ? "bg-[#064E3B] text-white shadow-xs"
+                      : "text-slate-800 hover:bg-slate-50"
                   }`}
                 >
-                  Home
+                  <School className={`w-4 h-4 flex-shrink-0 ${pathname === "/" ? "text-emerald-200" : "text-slate-400"}`} />
+                  <span>Home</span>
                 </Link>
 
                 {/* About Accordion */}
-                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                <div className={`rounded-xl border transition-colors ${
+                  mobileExpanded === "about" || isAboutActive
+                    ? "border-emerald-200 bg-emerald-50/20"
+                    : "border-slate-200/80 bg-white"
+                }`}>
                   <button
                     type="button"
                     onClick={() => setMobileExpanded(mobileExpanded === "about" ? null : "about")}
-                    className="w-full flex items-center justify-between px-4 py-2.5 bg-slate-50 text-slate-800 font-semibold text-left cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13px] font-bold text-slate-800 text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                   >
-                    <span>About (Heritage, Vision, PTA)</span>
+                    <span className="flex items-center gap-3">
+                      <Compass className={`w-4 h-4 flex-shrink-0 ${isAboutActive ? "text-[#064E3B]" : "text-slate-400"}`} />
+                      <span className={isAboutActive ? "text-[#064E3B]" : ""}>About</span>
+                    </span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        mobileExpanded === "about" ? "rotate-180 text-emerald-600" : ""
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                        mobileExpanded === "about" ? "rotate-180 text-[#064E3B]" : ""
                       }`}
                     />
                   </button>
                   {mobileExpanded === "about" && (
-                    <div className="p-2 space-y-1 bg-white border-t border-slate-100">
-                      {aboutLinks.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
+                    <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-100 bg-white rounded-b-xl">
+                      {aboutLinks.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                              active
+                                ? "bg-emerald-50 text-[#064E3B] font-bold"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? "text-[#064E3B]" : "text-slate-400"}`} />
+                            <span className="truncate">{item.title}</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
 
                 {/* Academics Accordion */}
-                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                <div className={`rounded-xl border transition-colors ${
+                  mobileExpanded === "academics" || isAcademicsActive
+                    ? "border-emerald-200 bg-emerald-50/20"
+                    : "border-slate-200/80 bg-white"
+                }`}>
                   <button
                     type="button"
                     onClick={() => setMobileExpanded(mobileExpanded === "academics" ? null : "academics")}
-                    className="w-full flex items-center justify-between px-4 py-2.5 bg-slate-50 text-slate-800 font-semibold text-left cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13px] font-bold text-slate-800 text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                   >
-                    <span>Academics (High School, HSE, Calendars)</span>
+                    <span className="flex items-center gap-3">
+                      <GraduationCap className={`w-4 h-4 flex-shrink-0 ${isAcademicsActive ? "text-[#064E3B]" : "text-slate-400"}`} />
+                      <span className={isAcademicsActive ? "text-[#064E3B]" : ""}>Academics</span>
+                    </span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        mobileExpanded === "academics" ? "rotate-180 text-emerald-600" : ""
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                        mobileExpanded === "academics" ? "rotate-180 text-[#064E3B]" : ""
                       }`}
                     />
                   </button>
                   {mobileExpanded === "academics" && (
-                    <div className="p-2 space-y-1 bg-white border-t border-slate-100">
-                      {academicsLinks.map((item) => (
-                        <div key={item.href}>
-                          <Link
-                            href={item.href}
-                            className="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-800 hover:bg-slate-50"
-                          >
-                            {item.title}
-                          </Link>
-                          {"subItems" in item && Array.isArray(item.subItems) && (
-                            <div className="pl-5 space-y-0.5 pb-1">
-                              {item.subItems.map((sub) => (
-                                <Link
-                                  key={sub.href}
-                                  href={sub.href}
-                                  className="block px-3 py-1.5 rounded-lg text-[11px] font-medium text-emerald-800 hover:bg-emerald-50"
-                                >
-                                  ↳ {sub.title}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                    <div className="px-2 pb-2 pt-1 space-y-1 border-t border-slate-100 bg-white rounded-b-xl">
+                      {academicsLinks.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href;
+                        return (
+                          <div key={item.href}>
+                            <Link
+                              href={item.href}
+                              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                                active
+                                  ? "bg-emerald-50 text-[#064E3B] font-bold"
+                                  : "text-slate-800 hover:bg-slate-50"
+                              }`}
+                            >
+                              <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? "text-[#064E3B]" : "text-slate-400"}`} />
+                              <span className="truncate">{item.title}</span>
+                            </Link>
+                            {"subItems" in item && Array.isArray(item.subItems) && (
+                              <div className="ml-5 pl-3 border-l-2 border-emerald-100 space-y-0.5 my-1">
+                                {item.subItems.map((sub) => {
+                                  const SubIcon = sub.icon;
+                                  const subActive = pathname === sub.href;
+                                  return (
+                                    <Link
+                                      key={sub.href}
+                                      href={sub.href}
+                                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                                        subActive
+                                          ? "bg-emerald-50 text-[#064E3B] font-bold"
+                                          : "text-slate-600 hover:text-[#064E3B] hover:bg-emerald-50/50"
+                                      }`}
+                                    >
+                                      <SubIcon className={`w-3 h-3 flex-shrink-0 ${subActive ? "text-[#064E3B]" : "text-emerald-600/70"}`} />
+                                      <span>{sub.title}</span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
 
                 {/* Campus Life Accordion */}
-                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                <div className={`rounded-xl border transition-colors ${
+                  mobileExpanded === "campus" || isCampusActive
+                    ? "border-emerald-200 bg-emerald-50/20"
+                    : "border-slate-200/80 bg-white"
+                }`}>
                   <button
                     type="button"
                     onClick={() => setMobileExpanded(mobileExpanded === "campus" ? null : "campus")}
-                    className="w-full flex items-center justify-between px-4 py-2.5 bg-slate-50 text-slate-800 font-semibold text-left cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13px] font-bold text-slate-800 text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                   >
-                    <span>Campus Life (Facilities, Clubs, Toppers)</span>
+                    <span className="flex items-center gap-3">
+                      <Building className={`w-4 h-4 flex-shrink-0 ${isCampusActive ? "text-[#064E3B]" : "text-slate-400"}`} />
+                      <span className={isCampusActive ? "text-[#064E3B]" : ""}>Campus Life</span>
+                    </span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        mobileExpanded === "campus" ? "rotate-180 text-emerald-600" : ""
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                        mobileExpanded === "campus" ? "rotate-180 text-[#064E3B]" : ""
                       }`}
                     />
                   </button>
                   {mobileExpanded === "campus" && (
-                    <div className="p-2 space-y-1 bg-white border-t border-slate-100">
-                      {campusLinks.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
+                    <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-100 bg-white rounded-b-xl">
+                      {campusLinks.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                              active
+                                ? "bg-emerald-50 text-[#064E3B] font-bold"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? "text-[#064E3B]" : "text-slate-400"}`} />
+                            <span className="truncate">{item.title}</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
 
                 {/* Resources Accordion */}
-                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                <div className={`rounded-xl border transition-colors ${
+                  mobileExpanded === "resources" || isResourcesActive
+                    ? "border-emerald-200 bg-emerald-50/20"
+                    : "border-slate-200/80 bg-white"
+                }`}>
                   <button
                     type="button"
                     onClick={() => setMobileExpanded(mobileExpanded === "resources" ? null : "resources")}
-                    className="w-full flex items-center justify-between px-4 py-2.5 bg-slate-50 text-slate-800 font-semibold text-left cursor-pointer"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13px] font-bold text-slate-800 text-left cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
                   >
-                    <span>Resources (Papers, Banks, Forms)</span>
+                    <span className="flex items-center gap-3">
+                      <BookOpen className={`w-4 h-4 flex-shrink-0 ${isResourcesActive ? "text-[#064E3B]" : "text-slate-400"}`} />
+                      <span className={isResourcesActive ? "text-[#064E3B]" : ""}>Resources</span>
+                    </span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        mobileExpanded === "resources" ? "rotate-180 text-emerald-600" : ""
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                        mobileExpanded === "resources" ? "rotate-180 text-[#064E3B]" : ""
                       }`}
                     />
                   </button>
                   {mobileExpanded === "resources" && (
-                    <div className="p-2 space-y-1 bg-white border-t border-slate-100">
-                      {resourcesLinks.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          {item.title}
-                        </Link>
-                      ))}
+                    <div className="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-100 bg-white rounded-b-xl">
+                      {resourcesLinks.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                              active
+                                ? "bg-emerald-50 text-[#064E3B] font-bold"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? "text-[#064E3B]" : "text-slate-400"}`} />
+                            <span className="truncate">{item.title}</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -881,52 +983,52 @@ export default function Navbar() {
                 {/* News & Events */}
                 <Link
                   href="/news-events"
-                  className={`block px-4 py-2.5 rounded-xl font-semibold transition-colors ${
-                    pathname === "/news-events" ? "bg-[#064E3B] text-white" : "text-slate-800 hover:bg-slate-50"
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-[13px] transition-colors ${
+                    pathname === "/news-events" ? "bg-[#064E3B] text-white shadow-xs" : "text-slate-800 hover:bg-slate-50"
                   }`}
                 >
-                  News & Events
+                  <Bell className={`w-4 h-4 flex-shrink-0 ${pathname === "/news-events" ? "text-emerald-200" : "text-slate-400"}`} />
+                  <span>News & Events</span>
                 </Link>
 
                 {/* Alumni */}
                 <Link
                   href="/alumni"
-                  className={`block px-4 py-2.5 rounded-xl font-semibold transition-colors ${
-                    pathname === "/alumni" ? "bg-[#064E3B] text-white" : "text-slate-800 hover:bg-slate-50"
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-[13px] transition-colors ${
+                    pathname === "/alumni" ? "bg-[#064E3B] text-white shadow-xs" : "text-slate-800 hover:bg-slate-50"
                   }`}
                 >
-                  Alumni Network
-                </Link>
-
-                {/* Portals */}
-                <Link
-                  href="/portals"
-                  className={`block px-4 py-2.5 rounded-xl font-semibold transition-colors ${
-                    pathname === "/portals" ? "bg-[#064E3B] text-white" : "text-slate-800 hover:bg-slate-50"
-                  }`}
-                >
-                  Logins & Portals Hub
+                  <Sparkles className={`w-4 h-4 flex-shrink-0 ${pathname === "/alumni" ? "text-emerald-200" : "text-slate-400"}`} />
+                  <span>Alumni Network</span>
                 </Link>
 
                 {/* Contact */}
                 <Link
                   href="/contact"
-                  className={`block px-4 py-2.5 rounded-xl font-semibold transition-colors ${
-                    pathname === "/contact" ? "bg-[#064E3B] text-white" : "text-slate-800 hover:bg-slate-50"
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-[13px] transition-colors ${
+                    pathname === "/contact" ? "bg-[#064E3B] text-white shadow-xs" : "text-slate-800 hover:bg-slate-50"
                   }`}
                 >
-                  Contact Us
+                  <Target className={`w-4 h-4 flex-shrink-0 ${pathname === "/contact" ? "text-emerald-200" : "text-slate-400"}`} />
+                  <span>Contact Us</span>
                 </Link>
               </nav>
             </div>
 
             {/* Mobile Footer CTAs */}
-            <div className="pt-6 border-t border-slate-200 space-y-2">
+            <div className="px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50/70 space-y-2 flex-shrink-0">
+              <Link
+                href="/portals"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-bold text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-colors"
+              >
+                <Lock className="w-3.5 h-3.5 text-[#064E3B]" />
+                <span>Logins & Portals Hub</span>
+              </Link>
               <Link
                 href="/admissions"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full font-bold text-xs bg-[#064E3B] hover:bg-emerald-700 text-white shadow-md text-center transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs bg-[#064E3B] hover:bg-emerald-700 text-white shadow-md text-center transition-colors"
               >
-                <span>Apply for Admission 2026</span>
+                <span>Admissions 2026</span>
                 <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
               </Link>
             </div>

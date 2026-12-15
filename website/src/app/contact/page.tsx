@@ -102,7 +102,7 @@ function ContactFormInner() {
   return (
     <div
       id="inquiry"
-      className="scroll-mt-24 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-md"
+      className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-md"
     >
       <div className="mb-6">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
@@ -326,7 +326,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="p-8 rounded-3xl bg-white shadow-xl border border-slate-100 text-center text-slate-500">
+                  <div className="p-8 rounded-2xl bg-white shadow-xl border border-slate-100 text-center text-slate-500">
                     Loading Admissions Form...
                   </div>
                 }
@@ -338,7 +338,7 @@ export default function ContactPage() {
             {/* Right Column: Contact Details & Map (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Dedicated Phone Lines Card */}
-              <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-md space-y-4">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-md space-y-4">
                 <h3 className="text-base font-bold text-[#064E3B] flex items-center gap-2">
                   <Phone className="w-4 h-4 text-amber-600" />
                   <span>Direct Telephone Lines</span>
@@ -400,7 +400,7 @@ export default function ContactPage() {
               </div>
 
               {/* Embedded Google Map Card */}
-              <div className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden p-2">
+              <div className="rounded-2xl bg-white border border-slate-200 shadow-md overflow-hidden p-2">
                 <div className="p-4 pb-2">
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Location & Directions
@@ -425,7 +425,7 @@ export default function ContactPage() {
               </div>
 
               {/* Social Media Channels */}
-              <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Official Channels
@@ -475,7 +475,7 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Student Corner Card */}
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064E3B] flex items-center justify-center">
@@ -508,7 +508,7 @@ export default function ContactPage() {
             </div>
 
             {/* Parent Portal Card */}
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#064E3B] flex items-center justify-center">

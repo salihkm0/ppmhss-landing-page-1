@@ -36,7 +36,7 @@ export default function QuestionBankPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Question Bank &"
         highlightedText="Focus Practice Sets"
@@ -65,7 +65,7 @@ export default function QuestionBankPage() {
             {sets.map((qb, idx) => (
               <div
                 key={qb._id || qb.id || idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">

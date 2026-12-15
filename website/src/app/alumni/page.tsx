@@ -63,7 +63,7 @@ export default function AlumniPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="P.P.M.H.S.S. Alumni Network &"
         highlightedText="Old Students Association"
@@ -101,7 +101,7 @@ export default function AlumniPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-7 rounded-3xl bg-emerald-950 text-white shadow-lg space-y-4">
+            <div className="lg:col-span-5 p-7 rounded-2xl bg-emerald-950 text-white shadow-lg space-y-4">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                 Golden Jubilee Milestone (1976–2026)
               </span>
@@ -141,7 +141,7 @@ export default function AlumniPage() {
               {NOTABLE_ALUMNI.map((alumnus, idx) => (
                 <div
                   key={idx}
-                  className="p-7 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
+                  className="p-7 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start gap-4 mb-4">
@@ -181,7 +181,7 @@ export default function AlumniPage() {
           {/* Registration Form & Coordinator Contacts */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10" id="register">
             {/* Left 7 Cols: Registration Form */}
-            <div className="lg:col-span-7 bg-white p-7 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+            <div className="lg:col-span-7 bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
               <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider">
                 Alumni Network Directory
               </span>
@@ -319,7 +319,7 @@ export default function AlumniPage() {
 
             {/* Right 5 Cols: Coordinator Details */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-7 rounded-3xl bg-slate-100 border border-slate-200">
+              <div className="p-7 rounded-2xl bg-slate-100 border border-slate-200">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                   Contact Officials
                 </span>

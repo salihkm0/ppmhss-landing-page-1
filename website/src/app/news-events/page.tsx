@@ -30,14 +30,30 @@ const DEFAULT_SETTINGS: SiteSettingsData = {
   urgentBannerLinkLabel: "Alumni Registration →",
 };
 
+interface NoticeRecord {
+  _id?: string;
+  id?: string;
+  title: string;
+  date: string;
+  body: string;
+  isUrgent?: boolean;
+  expiresAt?: string;
+  isArchived?: boolean;
+  attachmentUrl?: string;
+}
+
 export default function NewsAndEventsPage() {
   const [newsList, setNewsList] = useState<NewsEventItem[]>([]);
+  const [noticesList, setNoticesList] = useState<NoticeRecord[]>([]);
   const [banner, setBanner] = useState<SiteSettingsData>(DEFAULT_SETTINGS);
   const [noticeTab, setNoticeTab] = useState<"active" | "archived">("active");
 
   useEffect(() => {
-    fetchPublicCollection<NewsEventItem[]>("/news", NEWS_AND_EVENTS).then(
-      (data) => setNewsList(data)
+    fetchPublicCollection<NewsEventItem[]>("/news", []).then((data) =>
+      setNewsList(Array.isArray(data) ? data : [])
+    );
+    fetchPublicCollection<NoticeRecord[]>("/notices", []).then((data) =>
+      setNoticesList(Array.isArray(data) ? data : [])
     );
     fetchPublicCollection<SiteSettingsData>("/settings", DEFAULT_SETTINGS).then(
       (data) => {
@@ -45,32 +61,9 @@ export default function NewsAndEventsPage() {
       }
     );
   }, []);
-  const urgentAnnouncements = [
-    {
-      id: "ann-1",
-      date: "Active Notice • November 2026",
-      title: "DHSE Single Window Plus One Supplementary Allotment Guidance",
-      body: "Help desks are active in the school library from 9:30 AM to 4:00 PM for candidate combination changes.",
-      isUrgent: true
-    },
-    {
-      id: "ann-2",
-      date: "Exam Alert • 2026",
-      title: "Second Terminal Christmas Examination Fee Submission Due Date",
-      body: "Class tutors must submit consolidated terminal evaluation fee statements by December 5, 2026.",
-      isUrgent: false
-    },
-    {
-      id: "ann-3",
-      date: "Holiday Declaration",
-      title: "District Revenue Sports Meet — Special Leave Notification",
-      body: "Participating student athletes and contingent members report to Malappuram District Stadium.",
-      isUrgent: false
-    }
-  ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="News, Events &"
         highlightedText="Digital Noticeboard"
@@ -124,7 +117,7 @@ export default function NewsAndEventsPage() {
                   {newsList.map((item, idx) => (
                     <div
                       key={item.id || `${item.title}-${idx}`}
-                      className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 transition-all flex flex-col sm:flex-row gap-6"
+                      className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 transition-all flex flex-col sm:flex-row gap-6"
                     >
                       <div className="relative w-full sm:w-48 h-40 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0">
                         <Image
@@ -198,41 +191,37 @@ export default function NewsAndEventsPage() {
                   <div className="max-h-[420px] overflow-y-auto divide-y divide-slate-100 pr-1">
                     {(() => {
                       const nowMs = Date.now();
-                      const dynamicNotices = newsList
-                        .filter((n) => n.category === "Notice" || n.isUrgent || (n as unknown as { isArchived?: boolean }).isArchived)
-                        .map((n, idx) => {
-                          const rec = n as unknown as { expiresAt?: string; isArchived?: boolean; _id?: string };
-                          const expMs = rec.expiresAt ? Date.parse(rec.expiresAt) : NaN;
-                          const expired = Boolean(rec.isArchived) || (!Number.isNaN(expMs) && expMs < nowMs);
-                          return {
-                            id: rec._id || n.id || `dyn-${idx}`,
-                            date: n.date,
-                            title: n.title,
-                            body: n.summary,
-                            isUrgent: Boolean(n.isUrgent),
-                            expired,
-                          };
-                        });
+                      const mappedNotices = noticesList.map((n, idx) => {
+                        const expMs = n.expiresAt ? Date.parse(n.expiresAt) : NaN;
+                        const expired =
+                          Boolean(n.isArchived) || (!Number.isNaN(expMs) && expMs < nowMs);
+                        return {
+                          id: n._id || n.id || `notice-${idx}`,
+                          date: n.date,
+                          title: n.title,
+                          body: n.body,
+                          isUrgent: Boolean(n.isUrgent),
+                          attachmentUrl: n.attachmentUrl,
+                          expired,
+                        };
+                      });
 
                       const combined =
                         noticeTab === "active"
-                          ? [
-                              ...dynamicNotices.filter((d) => !d.expired),
-                              ...urgentAnnouncements,
-                            ]
-                          : dynamicNotices.filter((d) => d.expired);
+                          ? mappedNotices.filter((d) => !d.expired)
+                          : mappedNotices.filter((d) => d.expired);
 
                       if (combined.length === 0) {
                         return (
                           <p className="text-xs text-slate-400 text-center py-6">
                             {noticeTab === "archived"
                               ? "No expired or archived notices yet."
-                              : "No active notices."}
+                              : "No active notices published yet."}
                           </p>
                         );
                       }
 
-                      return combined.slice(0, 4).map((ann) => (
+                      return combined.slice(0, 6).map((ann) => (
                         <div key={ann.id} className="py-3.5 first:pt-0 last:pb-0">
                           <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
                             <span className="truncate">{ann.date}</span>
@@ -248,6 +237,17 @@ export default function NewsAndEventsPage() {
                           <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
                             {ann.body}
                           </p>
+                          {ann.attachmentUrl && (
+                            <a
+                              href={ann.attachmentUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#047835] hover:underline mt-1.5"
+                            >
+                              <FileText className="w-3 h-3" />
+                              <span>Download Circular</span>
+                            </a>
+                          )}
                         </div>
                       ));
                     })()}

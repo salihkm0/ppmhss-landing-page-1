@@ -61,6 +61,7 @@ app.use(
       if (isAllowedOrigin(origin)) return cb(null, true);
       return cb(new Error("CORS policy: origin not allowed"));
     },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );

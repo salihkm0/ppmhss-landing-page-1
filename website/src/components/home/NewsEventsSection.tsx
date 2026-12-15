@@ -34,9 +34,9 @@ export default function NewsEventsSection() {
   }, [handleNext, featured.length]);
 
   return (
-    <section className="py-14 sm:py-20 bg-white border-t border-slate-100">
+    <section className="py-12 sm:py-16 lg:py-20 bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 space-y-4">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-snug">
@@ -65,7 +65,7 @@ export default function NewsEventsSection() {
               <div className="space-y-3">
                 <div
                   onClick={() => setSelectedNotice(current)}
-                  className="relative h-72 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden bg-slate-900 cursor-pointer group shadow-md"
+                  className="relative h-64 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden bg-slate-900 cursor-pointer group shadow-md"
                 >
                   <Image
                     src={current.image}

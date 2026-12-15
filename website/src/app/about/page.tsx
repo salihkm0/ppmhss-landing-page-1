@@ -59,7 +59,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Five Decades of Illuminating Minds &"
         highlightedText="Empowering Society"
@@ -166,7 +166,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-slate-100">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-slate-100">
                 <div className="relative h-96 sm:h-[460px]">
                   <Image
                     src={aboutSettings.aboutOriginImage || DEFAULT_ABOUT_SETTINGS.aboutOriginImage}
@@ -237,7 +237,7 @@ export default function AboutPage() {
                     <div className="hidden md:flex md:w-1/2 justify-end pr-10">
                       {!isRight ? (
                         <ScrollReveal yOffset={24} duration={0.6} className="w-full max-w-md">
-                          <div className="w-full bg-white/85 backdrop-blur-xl rounded-3xl p-6 sm:p-7 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:border-emerald-200/80 hover:-translate-y-1 transition-all duration-300">
+                          <div className="w-full bg-white/85 backdrop-blur-xl rounded-2xl p-6 sm:p-7 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:border-emerald-200/80 hover:-translate-y-1 transition-all duration-300">
                             <div className="flex items-center justify-between gap-3 mb-2">
                               <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                                 {milestone.year}
@@ -272,7 +272,7 @@ export default function AboutPage() {
                     <div className="hidden md:flex md:w-1/2 justify-start pl-10">
                       {isRight ? (
                         <ScrollReveal yOffset={24} duration={0.6} className="w-full max-w-md">
-                          <div className="w-full bg-white/85 backdrop-blur-xl rounded-3xl p-6 sm:p-7 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:border-emerald-200/80 hover:-translate-y-1 transition-all duration-300">
+                          <div className="w-full bg-white/85 backdrop-blur-xl rounded-2xl p-6 sm:p-7 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl hover:border-emerald-200/80 hover:-translate-y-1 transition-all duration-300">
                             <div className="flex items-center justify-between gap-3 mb-2">
                               <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                                 {milestone.year}
@@ -295,7 +295,7 @@ export default function AboutPage() {
                     {/* Mobile Card (Always on right of mobile spine) */}
                     <div className="md:hidden w-full pl-12 sm:pl-14">
                       <ScrollReveal yOffset={20} duration={0.55} className="w-full">
-                        <div className="w-full bg-white/85 backdrop-blur-xl rounded-3xl p-6 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg transition-shadow">
+                        <div className="w-full bg-white/85 backdrop-blur-xl rounded-2xl p-6 border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg transition-shadow">
                           <div className="flex items-center justify-between gap-3 mb-2">
                             <span className="text-2xl font-black text-slate-900 tracking-tight">
                               {milestone.year}
@@ -324,7 +324,7 @@ export default function AboutPage() {
       {/* Management Section (Nediyiruppu MEA) */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#064E3B] p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+          <div className="rounded-2xl bg-[#064E3B] p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
             <div className="relative z-10 max-w-3xl space-y-6">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-300 border border-white/15">
                 <Building className="w-3.5 h-3.5 text-amber-300" />
@@ -383,7 +383,7 @@ export default function AboutPage() {
             {CAMPUS_FACILITIES.map((facility) => (
               <div
                 key={facility.id}
-                className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-100">

@@ -20,6 +20,8 @@ const {
   AlumniProfile,
   FaqItem,
   GovernanceMember,
+  PageContent,
+  NoticeItem,
 } = require("../models");
 const {
   requireAuth,
@@ -85,6 +87,7 @@ function createCrudRouter(Model, sortField = { createdAt: -1 }, sectionKey = "")
         filter.category = req.query.category;
       }
       if (req.query.level) filter.level = req.query.level;
+      if (req.query.slug) filter.slug = req.query.slug;
 
       const includeDrafts =
         req.query.includeDrafts === "true" && hasValidAdminToken(req);
@@ -172,6 +175,8 @@ router.use("/toppers", createCrudRouter(AcademicTopper, { createdAt: 1 }, "toppe
 router.use("/alumni", createCrudRouter(AlumniProfile, { createdAt: 1 }, "alumni"));
 router.use("/faqs", createCrudRouter(FaqItem, { createdAt: 1 }, "faqs"));
 router.use("/governance", createCrudRouter(GovernanceMember, { createdAt: 1 }, "governance"));
+router.use("/pages", createCrudRouter(PageContent, { pageName: 1 }, "pages"));
+router.use("/notices", createCrudRouter(NoticeItem, { createdAt: -1 }, "notices"));
 
 // Site Settings (singleton document)
 router.get("/settings", async (req, res) => {
@@ -237,6 +242,8 @@ router.get("/public/site-data", async (req, res) => {
       toppers,
       alumni,
       faqs,
+      pages,
+      notices,
     ] = await Promise.all([
       NewsEvent.find(pub).sort({ createdAt: -1 }),
       Award.find(pub).sort({ createdAt: 1 }),
@@ -256,6 +263,8 @@ router.get("/public/site-data", async (req, res) => {
       AcademicTopper.find(pub).sort({ createdAt: 1 }),
       AlumniProfile.find(pub).sort({ createdAt: 1 }),
       FaqItem.find(pub).sort({ createdAt: 1 }),
+      PageContent.find(pub).sort({ pageName: 1 }),
+      NoticeItem.find(pub).sort({ createdAt: -1 }),
     ]);
 
     res.json({
@@ -277,6 +286,8 @@ router.get("/public/site-data", async (req, res) => {
       toppers,
       alumni,
       faqs,
+      pages,
+      notices,
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

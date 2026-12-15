@@ -85,13 +85,24 @@ export default function HeroSection() {
       });
     });
 
-    fetchPublicCollection<NewsEventItem[]>("/news", []).then((items) => {
-      if (items && items.length > 0) {
-        const prioritized = [
-          ...items.filter((i) => i.isUrgent || i.category === "Notice"),
-          ...items.filter((i) => !i.isUrgent && i.category !== "Notice"),
-        ];
-        setCirculars(prioritized.slice(0, 2));
+    fetchPublicCollection<{ _id?: string; title: string; date: string; body: string; isUrgent?: boolean; isArchived?: boolean }[]>(
+      "/notices",
+      []
+    ).then((items) => {
+      const active = (items || []).filter((n) => !n.isArchived);
+      if (active.length > 0) {
+        setCirculars(
+          active.slice(0, 2).map((n) => ({
+            id: n._id || n.title,
+            title: n.title,
+            date: n.date,
+            category: "Notice" as const,
+            summary: n.body,
+            content: n.body,
+            image: "",
+            isUrgent: n.isUrgent,
+          }))
+        );
       } else {
         setCirculars([]);
       }
@@ -113,11 +124,11 @@ export default function HeroSection() {
   }, [isPaused, nextSlide, slides.length]);
 
   return (
-    <section className="bg-white pt-24 sm:pt-28 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+    <section className="bg-white pt-20 sm:pt-26 lg:pt-28 pb-8 sm:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Contained Hero Image Slider */}
         <div
-          className="relative w-full h-[440px] sm:h-[520px] lg:h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-lg"
+          className="relative w-full h-[380px] sm:h-[480px] lg:h-[560px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-lg"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -142,17 +153,17 @@ export default function HeroSection() {
           ))}
 
           {/* Bottom-Left Editorial Content */}
-          <div className="absolute inset-x-0 bottom-0 z-20 p-6 sm:p-10 lg:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3 sm:space-y-4">
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+          <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-9 lg:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
+            <div className="max-w-2xl space-y-2.5 sm:space-y-4">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
                 P.P.M.H.S.S. Kottukkara • Est. 1976
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.14]">
                 {heroSettings.heroTitleLine1}
                 <br />
                 {heroSettings.heroTitleLine2}
               </h1>
-              <div className="pt-1 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
                   href="/admissions"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#047835] hover:bg-[#059648] text-white transition-colors shadow-sm"

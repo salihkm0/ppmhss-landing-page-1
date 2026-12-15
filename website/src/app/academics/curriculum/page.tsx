@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function CurriculumPage() {
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Curriculum Framework &"
         highlightedText="Class Syllabus"
@@ -37,7 +37,7 @@ export default function CurriculumPage() {
       <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-            <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#064E3B] border border-emerald-200 uppercase tracking-wider">
                 Secondary Education
               </span>
@@ -54,7 +54,7 @@ export default function CurriculumPage() {
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 uppercase tracking-wider">
                 Higher Secondary
               </span>
@@ -73,7 +73,7 @@ export default function CurriculumPage() {
           </div>
 
           {/* Downloadable Syllabus Documents */}
-          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs mb-16">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs mb-16">
             <div className="p-6 sm:p-8 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <span className="text-xs text-emerald-400 font-bold uppercase tracking-wider">

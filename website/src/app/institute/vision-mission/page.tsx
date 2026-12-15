@@ -29,7 +29,7 @@ export default function VisionMissionPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Vision, Mission &"
         highlightedText="Core Philosophy"
@@ -41,21 +41,21 @@ export default function VisionMissionPage() {
       />
 
       {/* Vision & Mission Core Statements */}
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Vision Statement Box */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm relative overflow-hidden">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#064E3B] border border-emerald-200 flex items-center justify-center mb-5">
-                <Compass className="w-6 h-6" />
+            <div className="p-6 sm:p-9 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#064E3B] border border-emerald-200 flex items-center justify-center mb-4">
+                <Compass className="w-5 h-5" />
               </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#047835]">
                 Strategic Direction
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-4">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-4">
                 Our Vision Statement
               </h2>
-              <blockquote className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium italic border-l-4 border-emerald-500 pl-4 bg-emerald-50/50 py-3 rounded-r-xl">
+              <blockquote className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium border-l-4 border-[#047835] pl-4 py-1">
                 &quot;{SCHOOL_INFO.vision}&quot;
               </blockquote>
               <div className="mt-6 space-y-3 pt-6 border-t border-slate-100">
@@ -64,7 +64,7 @@ export default function VisionMissionPage() {
                 </h4>
                 {VISION_IMPERATIVES.map((v, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#047835] flex-shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-slate-800">{v.title}: </strong>
                       {v.description}
@@ -75,32 +75,32 @@ export default function VisionMissionPage() {
             </div>
 
             {/* Mission Statement Box */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm relative overflow-hidden">
-              <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-center mb-5">
-                <Target className="w-6 h-6" />
+            <div className="p-6 sm:p-9 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#064E3B] border border-emerald-200 flex items-center justify-center mb-4">
+                <Target className="w-5 h-5" />
               </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#047835]">
                 Institutional Mandate
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-4">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-4">
                 Our Mission Statement
               </h2>
-              <blockquote className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium italic border-l-4 border-teal-500 pl-4 bg-teal-50/50 py-3 rounded-r-xl">
+              <blockquote className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium border-l-4 border-[#047835] pl-4 py-1">
                 &quot;{SCHOOL_INFO.mission}&quot;
               </blockquote>
               <div className="mt-6 space-y-3 pt-6 border-t border-slate-100">
                 <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Motto & Ethos
+                  Motto &amp; Ethos
                 </h4>
-                <div className="p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between gap-4">
+                <div className="p-5 rounded-xl bg-[#f3f9f6] border border-emerald-900/10 flex items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs text-amber-300 font-semibold block">Institutional Motto</span>
-                    <span className="text-xl font-bold font-arabic mt-1 block" dir="rtl">العلم نور</span>
-                    <span className="text-xs text-slate-300 mt-0.5 block">{SCHOOL_INFO.mottoEnglish}</span>
+                    <span className="text-[11px] text-[#047835] font-semibold uppercase tracking-wider block">Institutional Motto</span>
+                    <span className="text-xl font-bold font-arabic text-slate-900 mt-1 block" dir="rtl">العلم نور</span>
+                    <span className="text-xs text-slate-600 mt-0.5 block">{SCHOOL_INFO.mottoEnglish}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 block">Established</span>
-                    <span className="text-lg font-bold text-emerald-400">1976</span>
+                    <span className="text-[10px] text-slate-500 block">Established</span>
+                    <span className="text-lg font-bold text-[#047835]">1976</span>
                   </div>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function VisionMissionPage() {
             {MISSION_PILLARS.map((p) => (
               <div
                 key={p.number}
-                className="p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-emerald-300 hover:bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-300 hover:bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

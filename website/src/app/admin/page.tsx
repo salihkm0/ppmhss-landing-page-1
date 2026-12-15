@@ -14,6 +14,7 @@ import {
   Building,
   Settings,
   Plus,
+  Bell,
   Pencil,
   Trash2,
   Eye,
@@ -72,7 +73,9 @@ type TabKey =
   | "audit"
   | "media"
   | "inquiries"
-  | "governance";
+  | "governance"
+  | "pages"
+  | "notices";
 
 interface SectionRule {
   view: boolean;
@@ -179,6 +182,41 @@ const TAB_CONFIG: Record<
     fields: FieldDef[];
   }
 > = {
+  pages: {
+    label: "Page Heroes & Content",
+    endpoint: "/pages",
+    titleField: "pageName",
+    subtitleField: "slug",
+    badgeField: "badge",
+    fields: [
+      { name: "pageName", label: "Page Name", type: "text", required: true },
+      { name: "slug", label: "Page Route (e.g. /about)", type: "text", required: true },
+      { name: "badge", label: "Eyebrow Badge", type: "text" },
+      { name: "title", label: "Hero Title", type: "text", required: true },
+      { name: "highlightedText", label: "Highlighted Title Part", type: "text" },
+      { name: "subtitle", label: "Hero Subtitle", type: "textarea", required: true },
+      { name: "heroImages", label: "Hero Slider Image URLs (comma-separated)", type: "array" },
+      { name: "metaTitle", label: "SEO Meta Title (optional)", type: "text" },
+      { name: "metaDescription", label: "SEO Meta Description (optional)", type: "textarea" },
+      { name: "metaKeywords", label: "SEO Keywords (comma-separated, optional)", type: "text" },
+    ],
+  },
+  notices: {
+    label: "Official Noticeboard",
+    endpoint: "/notices",
+    titleField: "title",
+    subtitleField: "date",
+    badgeField: "isUrgent",
+    fields: [
+      { name: "title", label: "Notice Title", type: "text", required: true },
+      { name: "date", label: "Display Date (e.g. November 2026)", type: "text", required: true },
+      { name: "body", label: "Notice Description / Body", type: "textarea", required: true },
+      { name: "isUrgent", label: "Mark as Urgent / Priority", type: "checkbox" },
+      { name: "expiresAt", label: "Auto-Archive Expiry Date (YYYY-MM-DD, optional)", type: "text" },
+      { name: "isArchived", label: "Archive Notice (Move to Archived Tab)", type: "checkbox" },
+      { name: "attachmentUrl", label: "Optional PDF Circular URL", type: "text" },
+    ],
+  },
   news: {
     label: "News & Events",
     endpoint: "/news",
@@ -542,6 +580,8 @@ const NAV_GROUPS: {
   {
     group: "Core Content",
     items: [
+      { key: "pages", label: "Page Heroes", icon: FileText },
+      { key: "notices", label: "Official Noticeboard", icon: Bell },
       { key: "news", label: "News & Events", icon: Newspaper },
       { key: "awards", label: "Awards", icon: Trophy },
       { key: "gallery", label: "Gallery", icon: ImageIcon },
@@ -603,6 +643,7 @@ export default function AdminDashboardPage() {
     schoolCode: "18083",
     contactPhoneHS: "",
     contactPhoneHSE: "",
+    whatsappNumber: "",
     contactEmail: "",
     address: "",
   });
@@ -666,7 +707,7 @@ export default function AdminDashboardPage() {
   const [pickerFilterType, setPickerFilterType] = useState<"all" | "image" | "video" | "pdf">("all");
   const [inquiriesList, setInquiriesList] = useState<InquiryRecord[]>([]);
   const [inquiryFilterType, setInquiryFilterType] = useState<"All" | "Admission" | "Alumni" | "Contact">("All");
-  const [settingsSubTab, setSettingsSubTab] = useState<"general" | "hero" | "heritage" | "about">("general");
+  const [settingsSubTab, setSettingsSubTab] = useState<"general" | "hero" | "heritage" | "about" | "seo">("general");
   const [usersSubTab, setUsersSubTab] = useState<"users" | "roles">("users");
   const [previewRecord, setPreviewRecord] = useState<CmsRecord | null>(null);
 
@@ -846,9 +887,8 @@ export default function AdminDashboardPage() {
       return;
     }
     try {
-      await adminRequest("/upload/library", {
+      await adminRequest(`/upload/library?key=${encodeURIComponent(key)}`, {
         method: "DELETE",
-        body: JSON.stringify({ key }),
       });
       showToast("Deleted from AWS S3!");
       await loadMediaLibrary();
@@ -1164,11 +1204,23 @@ export default function AdminDashboardPage() {
           ? `${(res.originalSize / (1024 * 1024)).toFixed(1)} MB`
           : `${origKb} KB`;
 
-      setFormValues((prev) => ({
-        ...prev,
-        [fieldName]: res.url,
-        ...(isPdf ? { fileSize: sizeLabel } : {}),
-      }));
+      setFormValues((prev) => {
+        if (fieldName === "heroImages") {
+          const existing = String(prev.heroImages || "")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          return {
+            ...prev,
+            heroImages: [...existing, res.url].join(", "),
+          };
+        }
+        return {
+          ...prev,
+          [fieldName]: res.url,
+          ...(isPdf ? { fileSize: sizeLabel } : {}),
+        };
+      });
 
       setUploadInfo(
         isPdf
@@ -2263,12 +2315,13 @@ export default function AdminDashboardPage() {
                       { key: "hero", label: "Home Hero & Stats" },
                       { key: "heritage", label: "50-Year Heritage" },
                       { key: "about", label: "About & Association" },
+                      { key: "seo", label: "SEO & Meta" },
                     ].map((t) => (
                       <button
                         key={t.key}
                         type="button"
                         onClick={() =>
-                          setSettingsSubTab(t.key as "general" | "hero" | "heritage" | "about")
+                          setSettingsSubTab(t.key as "general" | "hero" | "heritage" | "about" | "seo")
                         }
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                           settingsSubTab === t.key
@@ -2429,6 +2482,24 @@ export default function AdminDashboardPage() {
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    WhatsApp Number (Floating Chat Button)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="+91 98765 43210"
+                    value={String(settings.whatsappNumber || "")}
+                    onChange={(e) =>
+                      setSettings({ ...settings, whatsappNumber: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                  />
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    Include country code (e.g., +91). Used by the bottom-right WhatsApp chat icon across the site.
+                  </p>
                 </div>
 
                 <div>
@@ -3098,6 +3169,142 @@ export default function AdminDashboardPage() {
                 </div>
                 )}
 
+                {/* Global SEO & OpenGraph */}
+                {settingsSubTab === "seo" && (
+                <div className="space-y-4">
+                  {/* Live Google Search Result Preview */}
+                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                      Google Search Preview
+                    </p>
+                    <p className="text-xs text-slate-600 truncate">
+                      {String(settings.seoSiteUrl || "https://ppmhsskottukkara.com")}
+                    </p>
+                    <h3 className="text-base sm:text-lg font-semibold text-blue-700 leading-snug">
+                      {String(
+                        settings.seoSiteTitle ||
+                          "P.P.M.H.S.S. Kottukkara | 50 Years of Educational Excellence (Estd. 1976)"
+                      )}
+                    </h3>
+                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                      {String(
+                        settings.seoSiteDescription ||
+                          "Panakkad Pookoyathangal Memorial Higher Secondary School (P.P.M.H.S.S. Kottukkara), Malappuram, Kerala."
+                      )}
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Default Site Meta Title
+                    </label>
+                    <input
+                      type="text"
+                      value={String(settings.seoSiteTitle || "")}
+                      onChange={(e) =>
+                        setSettings({ ...settings, seoSiteTitle: e.target.value })
+                      }
+                      placeholder="P.P.M.H.S.S. Kottukkara | 50 Years of Educational Excellence (Estd. 1976)"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Default Meta Description
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={String(settings.seoSiteDescription || "")}
+                      onChange={(e) =>
+                        setSettings({ ...settings, seoSiteDescription: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      SEO Keywords (comma-separated)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={String(settings.seoKeywords || "")}
+                      onChange={(e) =>
+                        setSettings({ ...settings, seoKeywords: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Canonical Site URL
+                      </label>
+                      <input
+                        type="text"
+                        value={String(settings.seoSiteUrl || "")}
+                        onChange={(e) =>
+                          setSettings({ ...settings, seoSiteUrl: e.target.value })
+                        }
+                        placeholder="https://ppmhsskottukkara.com"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Google Search Console Verification Code (optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={String(settings.seoGoogleVerification || "")}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            seoGoogleVerification: e.target.value,
+                          })
+                        }
+                        placeholder="google-site-verification token"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Social Share / OpenGraph Image URL
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={String(settings.seoOgImage || "")}
+                        onChange={(e) =>
+                          setSettings({ ...settings, seoOgImage: e.target.value })
+                        }
+                        className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <label className="px-3 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-bold cursor-pointer">
+                        Upload
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const f = e.target.files?.[0];
+                            if (!f) return;
+                            const res = await uploadMediaFile(f, "settings");
+                            setSettings((prev) => ({ ...prev, seoOgImage: res.url }));
+                            showToast("OpenGraph image uploaded!");
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                )}
+
                 <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
                   <span className="text-[11px] text-slate-500">
                     Saves all Site Settings tabs to MongoDB
@@ -3386,6 +3593,7 @@ export default function AdminDashboardPage() {
                         <div className="space-y-2">
                           {(field.name === "image" ||
                             field.name === "photo" ||
+                            field.name === "heroImages" ||
                             field.name === "fileUrl" ||
                             field.name === "downloadUrl") && (
                             <div className="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-2.5">
@@ -3403,7 +3611,7 @@ export default function AdminDashboardPage() {
                                 ) : (
                                   <div className="relative w-full h-36 rounded-lg overflow-hidden bg-slate-200 border border-slate-200">
                                     <Image
-                                      src={String(formValues[field.name])}
+                                      src={String(formValues[field.name]).split(",")[0].trim()}
                                       alt="Preview"
                                       fill
                                       sizes="400px"

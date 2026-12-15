@@ -133,6 +133,19 @@ function getHeroConfig(
   };
 }
 
+interface PageContentRecord {
+  slug: string;
+  pageName: string;
+  badge?: string;
+  title?: string;
+  highlightedText?: string;
+  subtitle?: string;
+  heroImages?: string[];
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+}
+
 export default function PageHero({
   title,
   highlightedText,
@@ -146,29 +159,64 @@ export default function PageHero({
   const config = getHeroConfig(pathname, bgImage, customFolder);
   const [slides, setSlides] = useState<string[]>(config.slides);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [cmsOverride, setCmsOverride] = useState<PageContentRecord | null>(null);
+
+  const effectiveTitle = cmsOverride?.title || title;
+  const effectiveHighlight =
+    cmsOverride?.highlightedText !== undefined
+      ? cmsOverride.highlightedText
+      : highlightedText;
+  const effectiveSubtitle = cmsOverride?.subtitle || subtitle;
+  const effectiveBadge = cmsOverride?.badge || badge;
 
   useEffect(() => {
     setActiveSlide(0);
     setSlides(config.slides);
+    setCmsOverride(null);
 
-    if (bgImage || config.galleryCategories.length === 0) return;
-
-    fetchPublicCollection<GalleryItem[]>("/gallery", []).then((items) => {
-      const photos = (items || [])
-        .filter(
-          (g) =>
-            g.image &&
-            !g.image.toLowerCase().endsWith(".mp4") &&
-            !g.image.includes("youtube.com") &&
-            !g.image.includes("vimeo.com") &&
-            config.galleryCategories.includes(g.category)
-        )
-        .map((g) => g.image)
-        .slice(0, 3);
-
-      if (photos.length > 0) {
-        setSlides(photos);
+    fetchPublicCollection<PageContentRecord[]>(
+      `/pages?slug=${encodeURIComponent(pathname)}`,
+      []
+    ).then((pageRes) => {
+      const rec = Array.isArray(pageRes) && pageRes.length > 0 ? pageRes[0] : null;
+      if (rec) {
+        setCmsOverride(rec);
+        if (typeof document !== "undefined") {
+          if (rec.metaTitle) document.title = rec.metaTitle;
+          if (rec.metaDescription) {
+            let metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute("content", rec.metaDescription);
+          }
+          if (rec.metaKeywords) {
+            let metaKw = document.querySelector('meta[name="keywords"]');
+            if (metaKw) metaKw.setAttribute("content", rec.metaKeywords);
+          }
+        }
+        if (Array.isArray(rec.heroImages) && rec.heroImages.length > 0) {
+          setSlides(rec.heroImages);
+          return;
+        }
       }
+
+      if (bgImage || config.galleryCategories.length === 0) return;
+
+      fetchPublicCollection<GalleryItem[]>("/gallery", []).then((items) => {
+        const photos = (items || [])
+          .filter(
+            (g) =>
+              g.image &&
+              !g.image.toLowerCase().endsWith(".mp4") &&
+              !g.image.includes("youtube.com") &&
+              !g.image.includes("vimeo.com") &&
+              config.galleryCategories.includes(g.category)
+          )
+          .map((g) => g.image)
+          .slice(0, 3);
+
+        if (photos.length > 0) {
+          setSlides(photos);
+        }
+      });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, bgImage, customFolder]);
@@ -234,27 +282,27 @@ export default function PageHero({
   // Variant 1: Centered Prestigious Editorial Hero (About, Institute, Vision/Mission)
   if (config.variant === "centered-editorial") {
     return (
-      <section className="bg-white pt-24 sm:pt-28 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="max-w-3xl mx-auto text-center space-y-3.5 pt-2">
+      <section className="bg-white pt-20 sm:pt-28 pb-4 sm:pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          <div className="max-w-3xl mx-auto text-center space-y-3 pt-2">
             <BreadcrumbNav centered />
-            {badge && (
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#047835]">
-                {badge}
+            {effectiveBadge && (
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#047835]">
+                {effectiveBadge}
               </p>
             )}
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
-              {title}{" "}
-              {highlightedText && (
-                <span className="text-[#047835]">{highlightedText}</span>
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.14]">
+              {effectiveTitle}{" "}
+              {effectiveHighlight && (
+                <span className="text-[#047835]">{effectiveHighlight}</span>
               )}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              {subtitle}
+              {effectiveSubtitle}
             </p>
           </div>
 
-          <div className="relative h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
+          <div className="relative h-48 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
             {slides.map((src, idx) => (
               <div
                 key={`${src}-${idx}`}
@@ -282,24 +330,24 @@ export default function PageHero({
   // Variant 3: Asymmetric Academic Feature Hero (High School, Higher Secondary, Faculties)
   if (config.variant === "academic-feature") {
     return (
-      <section className="bg-white pt-24 sm:pt-28 pb-6">
+      <section className="bg-white pt-20 sm:pt-28 pb-4 sm:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl sm:rounded-3xl bg-slate-50 border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
-            <div className="lg:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-3.5 border-l-4 border-[#047835]">
+            <div className="lg:col-span-7 p-5 sm:p-8 lg:p-11 flex flex-col justify-center space-y-3 border-l-4 border-[#047835]">
               <BreadcrumbNav />
-              {badge && (
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
-                  {badge}
+              {effectiveBadge && (
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                  {effectiveBadge}
                 </p>
               )}
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.12]">
-                {title}{" "}
-                {highlightedText && (
-                  <span className="text-[#047835]">{highlightedText}</span>
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.14]">
+                {effectiveTitle}{" "}
+                {effectiveHighlight && (
+                  <span className="text-[#047835]">{effectiveHighlight}</span>
                 )}
               </h1>
               <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                {subtitle}
+                {effectiveSubtitle}
               </p>
             </div>
 
@@ -331,24 +379,24 @@ export default function PageHero({
   // Variant 4: Split Clean Editorial Hero (News, Alumni, Admissions)
   if (config.variant === "split-clean") {
     return (
-      <section className="bg-white pt-24 sm:pt-28 pb-6">
+      <section className="bg-white pt-20 sm:pt-28 pb-4 sm:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-4 sm:py-6 border-b border-slate-200/80">
-            <div className="lg:col-span-7 space-y-3.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center py-3 sm:py-6 border-b border-slate-200/80">
+            <div className="lg:col-span-7 space-y-3">
               <BreadcrumbNav />
-              {badge && (
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
-                  {badge}
+              {effectiveBadge && (
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                  {effectiveBadge}
                 </p>
               )}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12]">
-                {title}{" "}
-                {highlightedText && (
-                  <span className="text-[#047835]">{highlightedText}</span>
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.14]">
+                {effectiveTitle}{" "}
+                {effectiveHighlight && (
+                  <span className="text-[#047835]">{effectiveHighlight}</span>
                 )}
               </h1>
               <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                {subtitle}
+                {effectiveSubtitle}
               </p>
             </div>
 
@@ -403,23 +451,23 @@ export default function PageHero({
   // Variant 5: Minimal Clean Soft-Mint Architectural Header (Resources, Calendar, Curriculum, Contact, Portals)
   if (config.variant === "utility-header") {
     return (
-      <section className="bg-white pt-24 sm:pt-28 pb-6">
+      <section className="bg-white pt-20 sm:pt-28 pb-4 sm:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl sm:rounded-3xl bg-[#f3f9f6] border border-emerald-900/10 p-7 sm:p-11 space-y-3">
+          <div className="rounded-2xl sm:rounded-3xl bg-[#f3f9f6] border border-emerald-900/10 p-5 sm:p-8 lg:p-11 space-y-3">
             <BreadcrumbNav />
-            {badge && (
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
-                {badge}
+            {effectiveBadge && (
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#047835]">
+                {effectiveBadge}
               </p>
             )}
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.14] max-w-3xl">
-              {title}{" "}
-              {highlightedText && (
-                <span className="text-[#047835]">{highlightedText}</span>
+            <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.14] max-w-3xl">
+              {effectiveTitle}{" "}
+              {effectiveHighlight && (
+                <span className="text-[#047835]">{effectiveHighlight}</span>
               )}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              {subtitle}
+              {effectiveSubtitle}
             </p>
           </div>
         </div>
@@ -429,9 +477,9 @@ export default function PageHero({
 
   // Variant 2: Contained Dark-Emerald Photo Slider Banner (Campus Life, Gallery, Awards)
   return (
-    <section className="bg-white pt-24 sm:pt-28 pb-6">
+    <section className="bg-white pt-20 sm:pt-28 pb-4 sm:pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#062317] text-white min-h-[300px] sm:min-h-[360px] flex items-end sm:items-center shadow-lg">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#062317] text-white min-h-[260px] sm:min-h-[340px] lg:min-h-[360px] flex items-end sm:items-center shadow-lg">
           {slides.map((src, idx) => (
             <div
               key={`${src}-${idx}`}
@@ -453,27 +501,27 @@ export default function PageHero({
           <div className="absolute inset-0 bg-gradient-to-r from-[#062317] via-[#062317]/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
 
-          <div className="relative z-10 w-full p-7 sm:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+          <div className="relative z-10 w-full p-5 sm:p-9 lg:p-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
+            <div className="max-w-2xl space-y-2.5 sm:space-y-3">
               <BreadcrumbNav dark />
 
-              {badge && (
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
-                  {badge}
+              {effectiveBadge && (
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  {effectiveBadge}
                 </p>
               )}
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                {title}{" "}
-                {highlightedText && (
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.14]">
+                {effectiveTitle}{" "}
+                {effectiveHighlight && (
                   <span className="text-emerald-300 font-semibold">
-                    {highlightedText}
+                    {effectiveHighlight}
                   </span>
                 )}
               </h1>
 
               <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
-                {subtitle}
+                {effectiveSubtitle}
               </p>
             </div>
 

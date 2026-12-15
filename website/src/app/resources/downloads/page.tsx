@@ -68,7 +68,7 @@ export default function DownloadsPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Official Downloads,"
         highlightedText="Circulars & Forms"
@@ -95,7 +95,7 @@ export default function DownloadsPage() {
               Chronological listing of official notifications issued by General Education Dept and School Management.
             </p>
 
-            <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden divide-y divide-slate-100 shadow-xs">
+            <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden divide-y divide-slate-100 shadow-xs">
               {circulars.map((cir, idx) => (
                 <div
                   key={cir._id || cir.id || idx}

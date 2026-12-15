@@ -21,6 +21,7 @@ const {
   AcademicTopper,
   AlumniProfile,
   FaqItem,
+  PageContent,
 } = require("./models");
 
 const SEED_DATA = {
@@ -825,6 +826,45 @@ async function seedDatabase({ force = false } = {}) {
   if ((await AlumniProfile.countDocuments()) === 0) await AlumniProfile.insertMany(SEED_DATA.alumni);
   if ((await FaqItem.countDocuments()) === 0) await FaqItem.insertMany(SEED_DATA.faqs);
   if ((await SiteSettings.countDocuments()) === 0) await SiteSettings.create({});
+
+  const defaultPages = [
+    { slug: "/about", pageName: "About Us", badge: "Golden Jubilee 1976–2026", title: "Fifty Years of", highlightedText: "Educational Excellence", subtitle: "Founded in 1976 under the Nediyiruppu Muslim Educational Association, serving over 4,500 students annually.", heroImages: ["/frames-about/frame_015.jpg", "/frames-about/frame_060.jpg"] },
+    { slug: "/institute/vision-mission", pageName: "Vision & Mission", badge: "Institutional Charter", title: "Vision, Mission &", highlightedText: "Four Core Pillars", subtitle: "Guiding character formation, academic rigor, and community upliftment in Malappuram.", heroImages: ["/frames-about/frame_030.jpg"] },
+    { slug: "/institute/administration", pageName: "Administration & PTA", badge: "Governance", title: "School Administration &", highlightedText: "PTA Committee", subtitle: "Meet our management committee, executive leadership, and Parent-Teacher Association.", heroImages: ["/frames-about/frame_045.jpg"] },
+    { slug: "/academics", pageName: "Academic Programmes Hub", badge: "Academics", title: "Academic programmes", highlightedText: "", subtitle: "Strong foundations. Meaningful futures across High School (KBPE) and Higher Secondary (DHSE Kerala).", heroImages: ["/frames-labs/frame_001.jpg"] },
+    { slug: "/academics/about", pageName: "About Academics", badge: "Academic Overview", title: "Academic Wings &", highlightedText: "Curriculum", subtitle: "Structured pedagogy from Class 8 to Class 12 under KBPE and DHSE Kerala.", heroImages: ["/frames-labs/frame_015.jpg"] },
+    { slug: "/academics/vision", pageName: "Academic Vision", badge: "Strategic Horizons", title: "Our Vision for the", highlightedText: "Next 50 Years", subtitle: "Elevating community standards, democratizing quality pedagogy, and molding ethical citizens.", heroImages: ["/frames-about/frame_025.jpg"] },
+    { slug: "/academics/mission", pageName: "Academic Mission", badge: "Foundational Charter", title: "Our Educational", highlightedText: "Mission", subtitle: "Guiding 4,500+ young minds through ethical integrity, aptitude discovery, and communal harmony.", heroImages: ["/frames-about/frame_055.jpg"] },
+    { slug: "/academics/high-school", pageName: "High School (Classes 8–10)", badge: "KBPE State Board", title: "High School", highlightedText: "Section (Classes 8–10)", subtitle: "Building strong foundations across languages, sciences, mathematics, and IT.", heroImages: ["/frames-labs/frame_035.jpg"] },
+    { slug: "/academics/high-school/facilities", pageName: "High School Facilities", badge: "High School Infrastructure", title: "High School", highlightedText: "Facilities & Labs", subtitle: "Smart classrooms, science labs, and computer workstations supporting secondary learners.", heroImages: ["/frames-labs/frame_045.jpg"] },
+    { slug: "/academics/high-school/faculties", pageName: "High School Faculties", badge: "Educators", title: "High School", highlightedText: "Faculty Roster", subtitle: "Dedicated teachers mentoring Classes 8, 9, and 10.", heroImages: ["/frames-labs/frame_025.jpg"] },
+    { slug: "/academics/higher-secondary", pageName: "Higher Secondary (Classes 11–12)", badge: "DHSE Kerala • Code 18083", title: "Higher Secondary", highlightedText: "Streams (Classes 11–12)", subtitle: "Science, Computer Science, Commerce, and Humanities pathways for university readiness.", heroImages: ["/frames-labs/frame_010.jpg"] },
+    { slug: "/academics/higher-secondary/facilities", pageName: "Higher Secondary Facilities", badge: "HSE Infrastructure", title: "Higher Secondary", highlightedText: "Laboratories & Facilities", subtitle: "Dedicated Physics, Chemistry, Biology, and Computer Science labs.", heroImages: ["/frames-labs/frame_020.jpg"] },
+    { slug: "/academics/higher-secondary/faculties", pageName: "Higher Secondary Faculties", badge: "HSE Educators", title: "Higher Secondary", highlightedText: "Faculty Roster", subtitle: "Experienced HSST subject specialists mentoring Plus One and Plus Two scholars.", heroImages: ["/frames-labs/frame_030.jpg"] },
+    { slug: "/academics/calendar", pageName: "Academic Calendar", badge: "2025–26 Handbook", title: "Academic Calendar &", highlightedText: "Term Dates", subtitle: "Working days, examination schedules, and key institutional events.", heroImages: ["/frames-library/frame_015.jpg"] },
+    { slug: "/academics/curriculum", pageName: "Curriculum & Syllabus", badge: "SCERT & DHSE", title: "Curriculum &", highlightedText: "Syllabus Downloads", subtitle: "Class-wise syllabus handbooks and learning outcomes for Classes 8 to 12.", heroImages: ["/frames-library/frame_025.jpg"] },
+    { slug: "/academics/scholarships", pageName: "Scholarships & Aid", badge: "Student Welfare", title: "Scholarships &", highlightedText: "Financial Aid", subtitle: "Government merit grants and alumni endowment scholarships supporting deserving students.", heroImages: ["/frames-library/frame_040.jpg"] },
+    { slug: "/admissions", pageName: "Admissions", badge: "Admissions 2026–27", title: "Admissions &", highlightedText: "Enrolment Guide", subtitle: "Step-by-step admission process, eligibility, fee structure, and online enquiry.", heroImages: ["/frames/frame_030.jpg"] },
+    { slug: "/campus-life", pageName: "Campus Life", badge: "4.5-Acre Campus", title: "Vibrant", highlightedText: "Campus Life", subtitle: "Arts, sports, clubs, laboratories, and holistic student development.", heroImages: ["/frames/frame_060.jpg"] },
+    { slug: "/campus-life/facilities", pageName: "Campus Facilities", badge: "Infrastructure", title: "Campus Infrastructure &", highlightedText: "Modern Facilities", subtitle: "Spanning 4.5 verdant acres in Kottukkara with 71+ smart classrooms and labs.", heroImages: ["/frames/frame_045.jpg"] },
+    { slug: "/campus-life/co-curriculars", pageName: "Co-Curriculars & Clubs", badge: "Student Activities", title: "Arts, Clubs &", highlightedText: "Co-Curriculars", subtitle: "Kalolsavam arts, NSS, SPC, Science, IT, and athletics squads.", heroImages: ["/frames/frame_065.jpg"] },
+    { slug: "/campus-life/achievements", pageName: "Achievements & Toppers", badge: "Hall of Fame", title: "Academic Toppers &", highlightedText: "Achievements", subtitle: "Celebrating SSLC & Plus Two Full A+ achievers and state competition winners.", heroImages: ["/frames/frame_075.jpg"] },
+    { slug: "/awards", pageName: "Institutional Awards", badge: "Honors & Recognition", title: "Institutional", highlightedText: "Awards & Accolades", subtitle: "Half a century of state and district recognitions in academics, green campus, and youth leadership.", heroImages: ["/frames/frame_080.jpg"] },
+    { slug: "/gallery", pageName: "Photo & Video Gallery", badge: "Visual Archive", title: "Campus Photo &", highlightedText: "Video Gallery", subtitle: "Explore campus grounds, laboratories, athletic meets, and Golden Jubilee celebrations.", heroImages: ["/frames/frame_040.jpg"] },
+    { slug: "/news-events", pageName: "News & Events", badge: "Chronicles & Noticeboard", title: "News, Events &", highlightedText: "Digital Noticeboard", subtitle: "Campus headlines, upcoming milestones, urgent alerts, and official circulars.", heroImages: ["/frames/frame_050.jpg"] },
+    { slug: "/alumni", pageName: "Alumni Association", badge: "OSA Global Network", title: "Alumni", highlightedText: "Association (OSA)", subtitle: "Connecting 45,000+ graduates across healthcare, technology, civil service, and academia.", heroImages: ["/frames-about/frame_075.jpg"] },
+    { slug: "/contact", pageName: "Contact Us", badge: "Institutional Helpdesk", title: "Contact & Admissions", highlightedText: "Desk", subtitle: "Connect with our High School and Higher Secondary offices in Kottukkara, Kondotty.", heroImages: ["/frames/frame_020.jpg"] },
+    { slug: "/portals", pageName: "Login Portals", badge: "Digital Gateways", title: "School", highlightedText: "Login Portals", subtitle: "Direct access to High School, Higher Secondary, and Alumni digital portals.", heroImages: ["/frames/frame_015.jpg"] },
+    { slug: "/resources", pageName: "Academic Resources Hub", badge: "Study Repository", title: "Academic", highlightedText: "Resources & Downloads", subtitle: "Previous question papers, question banks, vacation worksheets, and official circulars.", heroImages: ["/frames-library/frame_015.jpg"] },
+    { slug: "/resources/previous-papers", pageName: "Previous Question Papers", badge: "Exam Archive", title: "Previous", highlightedText: "Question Papers", subtitle: "Board and terminal examination question papers organized by class, subject, and year.", heroImages: ["/frames-library/frame_020.jpg"] },
+    { slug: "/resources/question-bank", pageName: "Question Bank", badge: "Practice Sets", title: "Practice", highlightedText: "Question Bank", subtitle: "Chapter-wise practice sets and model question papers for Classes 8 to 12.", heroImages: ["/frames-library/frame_030.jpg"] },
+    { slug: "/resources/holiday-worksheets", pageName: "Holiday Worksheets", badge: "Vacation Study", title: "Holiday", highlightedText: "Vacation Worksheets", subtitle: "Onam, Christmas, and Summer vacation learning packets for students.", heroImages: ["/frames-library/frame_045.jpg"] },
+    { slug: "/resources/downloads", pageName: "Circulars & Forms", badge: "Official Downloads", title: "Circulars, Timetables &", highlightedText: "Application Forms", subtitle: "Government Orders, exam timetables, TC requests, bonafide, and scholarship forms.", heroImages: ["/frames-library/frame_050.jpg"] },
+  ];
+
+  for (const p of defaultPages) {
+    await PageContent.updateOne({ slug: p.slug }, { $setOnInsert: p }, { upsert: true });
+  }
 }
 
 if (require.main === module) {

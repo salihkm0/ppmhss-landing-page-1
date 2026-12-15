@@ -64,7 +64,7 @@ export default function HigherSecondaryFacilitiesPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Higher Secondary"
         highlightedText="Facilities & Labs"

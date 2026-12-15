@@ -42,8 +42,8 @@ export default function GalleryPreview() {
   const displayItems = (filtered.length > 0 ? filtered : photoItems).slice(0, 3);
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
@@ -69,14 +69,14 @@ export default function GalleryPreview() {
           </Link>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Category Filter Pills (horizontal scroll on mobile, wrap on tablet+) */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible no-scrollbar">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border whitespace-nowrap flex-shrink-0 transition-colors cursor-pointer ${
                 activeCategory === cat
                   ? "bg-[#047835] text-white border-[#047835]"
                   : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"

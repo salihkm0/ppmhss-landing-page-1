@@ -53,8 +53,8 @@ export default function LegacySnapshot() {
     .filter(Boolean);
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+    <section className="py-12 sm:py-16 lg:py-24 bg-white border-t border-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
         {/* Centered Heritage Block */}
         <div className="space-y-8">
           <div className="max-w-2xl mx-auto text-center space-y-3">
@@ -80,7 +80,7 @@ export default function LegacySnapshot() {
           </div>
 
           {/* Wide Rounded Campus Photo */}
-          <div className="relative w-full h-64 sm:h-80 lg:h-[420px] rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
+          <div className="relative w-full h-52 sm:h-72 md:h-80 lg:h-[420px] rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
             <Image
               src={data.legacyImage || "/frames/frame_001.jpg"}
               alt="P.P.M.H.S.S. Kottukkara Campus"

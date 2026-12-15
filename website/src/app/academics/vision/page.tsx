@@ -75,7 +75,7 @@ export default function VisionPage() {
       {/* Main Vision Statement Card */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 shadow-md relative overflow-hidden">
+          <div className="p-8 sm:p-12 rounded-2xl bg-white border border-slate-200 shadow-md relative overflow-hidden">
             <div className="max-w-4xl space-y-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -117,7 +117,7 @@ export default function VisionPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">

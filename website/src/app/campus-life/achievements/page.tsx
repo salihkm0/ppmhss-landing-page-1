@@ -41,7 +41,7 @@ export default function AchievementsPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Student Achievements &"
         highlightedText="Hall of Fame"
@@ -71,7 +71,7 @@ export default function AchievementsPage() {
             {ACADEMIC_TOPPERS.map((topper, idx) => (
               <div
                 key={idx}
-                className={`p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all flex-col justify-between ${
+                className={`p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-lg transition-all flex-col justify-between ${
                   idx >= 2 ? "hidden sm:flex" : "flex"
                 }`}
               >
@@ -131,7 +131,7 @@ export default function AchievementsPage() {
             {institutionalAwards.map((award, idx) => (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-300 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-7 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-sm mb-4">

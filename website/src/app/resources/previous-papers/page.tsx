@@ -48,7 +48,7 @@ export default function PreviousPapersPage() {
   });
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Previous Question Papers"
         highlightedText="(2022–2025 Archives)"
@@ -145,7 +145,7 @@ export default function PreviousPapersPage() {
           </div>
 
           {/* Model Exam Request Banner */}
-          <div className="mt-14 p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-14 p-8 rounded-2xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="text-xs font-bold text-amber-300 uppercase tracking-wider">
                 Looking for Specific Subject Question Sets?

@@ -160,6 +160,7 @@ const siteSettingsSchema = new mongoose.Schema(
     schoolCode: { type: String, default: "18083" },
     contactPhoneHS: { type: String, default: "+91 483 2711374" },
     contactPhoneHSE: { type: String, default: "+91 483 2714174" },
+    whatsappNumber: { type: String, default: "+91 483 2711374" },
     contactEmail: { type: String, default: "ppmhss@gmail.com" },
     address: {
       type: String,
@@ -288,6 +289,34 @@ const siteSettingsSchema = new mongoose.Schema(
       type: String,
       default:
         "P.P.M.H.S.S. Kottukkara is an educational institution established in 1976 under Nediyiruppu Muslim Educational Association. We remain committed to quality education, inclusive learning, and the development of responsible individuals.",
+    },
+    // Global SEO & OpenGraph
+    seoSiteTitle: {
+      type: String,
+      default:
+        "P.P.M.H.S.S. Kottukkara | 50 Years of Educational Excellence (Estd. 1976)",
+    },
+    seoSiteDescription: {
+      type: String,
+      default:
+        "Panakkad Pookoyathangal Memorial Higher Secondary School (P.P.M.H.S.S. Kottukkara), Malappuram, Kerala. Celebrating 50 golden years of educational service under Nediyiruppu MEA. High School & Higher Secondary streams (Science, Computer Science, Commerce, Humanities).",
+    },
+    seoKeywords: {
+      type: String,
+      default:
+        "PPMHSS Kottukkara, Panakkad Pookoyathangal Memorial Higher Secondary School, Kottukkara school, Kondotty schools, Malappuram higher secondary school, Nediyiruppu MEA, School code 18083, DHSE Kerala, KBPE Kerala, Golden Jubilee 1976-2026",
+    },
+    seoOgImage: {
+      type: String,
+      default: "/images/school-logo.jpg",
+    },
+    seoSiteUrl: {
+      type: String,
+      default: "https://ppmhsskottukkara.com",
+    },
+    seoGoogleVerification: {
+      type: String,
+      default: "",
     },
   },
   { timestamps: true }
@@ -497,8 +526,39 @@ const governanceMemberSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const noticeSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    date: { type: String, required: true },
+    body: { type: String, required: true },
+    isUrgent: { type: Boolean, default: false },
+    expiresAt: { type: String, default: "" },
+    isArchived: { type: Boolean, default: false },
+    attachmentUrl: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
+const pageContentSchema = new mongoose.Schema(
+  {
+    slug: { type: String, required: true, unique: true, trim: true },
+    pageName: { type: String, required: true, trim: true },
+    badge: { type: String, default: "" },
+    title: { type: String, default: "" },
+    highlightedText: { type: String, default: "" },
+    subtitle: { type: String, default: "" },
+    heroImages: { type: [String], default: [] },
+    metaTitle: { type: String, default: "" },
+    metaDescription: { type: String, default: "" },
+    metaKeywords: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
 // Support Publish / Unpublish (Draft) workflow across all public CMS collections
 [
+  noticeSchema,
+  pageContentSchema,
   newsEventSchema,
   awardSchema,
   galleryItemSchema,
@@ -522,6 +582,8 @@ const governanceMemberSchema = new mongoose.Schema(
 });
 
 module.exports = {
+  NoticeItem: mongoose.model("NoticeItem", noticeSchema),
+  PageContent: mongoose.model("PageContent", pageContentSchema),
   Role: mongoose.model("Role", roleSchema),
   AdminUser: mongoose.model("AdminUser", adminUserSchema),
   GovernanceMember: mongoose.model("GovernanceMember", governanceMemberSchema),

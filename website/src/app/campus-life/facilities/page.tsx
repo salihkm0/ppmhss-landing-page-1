@@ -54,7 +54,7 @@ export default function CampusFacilitiesPage() {
   const allFacilities = [...CAMPUS_FACILITIES, ...extraFacilities];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Campus Infrastructure &"
         highlightedText="Modern Facilities"
@@ -83,7 +83,7 @@ export default function CampusFacilitiesPage() {
             {allFacilities.map((fac, idx) => (
               <div
                 key={fac.id}
-                className={`rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex-col justify-between ${
+                className={`rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex-col justify-between ${
                   idx >= 3 ? "hidden md:flex" : "flex"
                 }`}
               >

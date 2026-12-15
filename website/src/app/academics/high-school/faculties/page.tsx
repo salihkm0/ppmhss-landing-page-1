@@ -19,7 +19,7 @@ export default function HighSchoolFacultiesPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="High School"
         highlightedText="Faculties"

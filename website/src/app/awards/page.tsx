@@ -18,7 +18,7 @@ export default function AwardsPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Institutional Awards &"
         highlightedText="Recognitions"

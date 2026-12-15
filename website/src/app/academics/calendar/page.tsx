@@ -100,7 +100,7 @@ export default function AcademicCalendarPage() {
   }, [events, selectedCategory, searchQuery]);
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Academic Calendar &"
         highlightedText="Exam Countdown"
@@ -113,7 +113,7 @@ export default function AcademicCalendarPage() {
 
       {/* Live Exam Countdown Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-4">
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#021812] text-white shadow-xl border border-emerald-800/60 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#021812] text-white shadow-xl border border-emerald-800/60 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
               <Clock className="w-7 h-7" />
@@ -154,7 +154,7 @@ export default function AcademicCalendarPage() {
         </div>
 
         {/* Downloadable PDF Calendars Banner */}
-        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#064E3B] border border-emerald-200 flex items-center justify-center flex-shrink-0">
               <CalendarIcon className="w-6 h-6" />

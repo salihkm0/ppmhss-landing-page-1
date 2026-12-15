@@ -43,7 +43,7 @@ export default function CoCurricularsPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-white">
       <PageHero
         title="Co-Curriculars, Arts &"
         highlightedText="Student Clubs"
@@ -74,7 +74,7 @@ export default function CoCurricularsPage() {
               {artsPrograms.map((art, idx) => (
                 <div
                   key={idx}
-                  className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 transition-all flex flex-col justify-between"
+                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 transition-all flex flex-col justify-between"
                 >
                   <div className="relative w-full h-56 overflow-hidden bg-slate-100">
                     <Image
@@ -123,7 +123,7 @@ export default function CoCurricularsPage() {
               {SCHOOL_CLUBS.map((club) => (
                 <div
                   key={club.id}
-                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
+                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -173,7 +173,7 @@ export default function CoCurricularsPage() {
               {SPORTS_DISCIPLINES.map((sport, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between"
+                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between"
                 >
                   <div>
                     <span className="text-2xl font-black text-amber-500 font-mono">0{idx + 1}</span>

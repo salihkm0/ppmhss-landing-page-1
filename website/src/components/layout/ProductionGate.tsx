@@ -6,18 +6,18 @@ import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin, Sparkles, Clock } from "lucide-react";
 
 interface ProductionGateProps {
-  isProduction: boolean;
+  enabled: boolean;
   children: React.ReactNode;
 }
 
 export default function ProductionGate({
-  isProduction,
+  enabled,
   children,
 }: ProductionGateProps) {
   const pathname = usePathname();
 
-  // Always allow normal site in development, and always keep /admin accessible
-  if (!isProduction || pathname?.startsWith("/admin")) {
+  // Only show the Launching Soon screen when enabled, and always keep /admin accessible
+  if (!enabled || pathname?.startsWith("/admin")) {
     return <>{children}</>;
   }
 

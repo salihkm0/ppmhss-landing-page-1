@@ -164,7 +164,9 @@ export default function RootLayout({
             }),
           }}
         />
-        <ProductionGate isProduction={process.env.NODE_ENV === "production"}>
+        <ProductionGate
+          enabled={process.env.NEXT_PUBLIC_UNDER_DEVELOPMENT === "true"}
+        >
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -1,3 +1,21 @@
+
+name: Deploy PPMHSS Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Hostinger VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Diagnose SSH connection
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}

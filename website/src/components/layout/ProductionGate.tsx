@@ -72,7 +72,7 @@ export default function ProductionGate({
           {/* Contained Hero Banner */}
           <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-lg">
             <Image
-              src="/frames/frame_001.jpg"
+              src="https://d3bhuj7cikhbqd.cloudfront.net/school-website-media/settings/1797356607834-0fe1818c415e.webp"
               alt="P.P.M.H.S.S. Kottukkara Campus"
               fill
               priority

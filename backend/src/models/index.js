@@ -422,6 +422,7 @@ const schoolClubSchema = new mongoose.Schema(
     membersCount: { type: String, required: true },
     description: { type: String, required: true },
     activities: [{ type: String }],
+    image: { type: String, default: "" },
   },
   { timestamps: true }
 );

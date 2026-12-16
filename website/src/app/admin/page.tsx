@@ -68,6 +68,7 @@ type TabKey =
   | "toppers"
   | "alumni"
   | "faqs"
+  | "sections"
   | "settings"
   | "users"
   | "audit"
@@ -167,7 +168,7 @@ interface FieldDef {
 
 type CollectionTabKey = Exclude<
   TabKey,
-  "overview" | "settings" | "users" | "audit" | "media" | "inquiries"
+  "overview" | "sections" | "settings" | "users" | "audit" | "media" | "inquiries"
 >;
 
 const TAB_CONFIG: Record<
@@ -510,11 +511,13 @@ const TAB_CONFIG: Record<
     titleField: "name",
     subtitleField: "coordinator",
     badgeField: "membersCount",
+    imageField: "image",
     fields: [
       { name: "name", label: "Club Name", type: "text", required: true },
       { name: "coordinator", label: "Coordinator", type: "text", required: true },
       { name: "membersCount", label: "Members Count", type: "text", required: true },
       { name: "activities", label: "Activities (comma-separated)", type: "array" },
+      { name: "image", label: "Club Photo (Upload or URL)", type: "text" },
       { name: "description", label: "Description", type: "textarea", required: true },
     ],
   },
@@ -581,6 +584,7 @@ const NAV_GROUPS: {
     group: "Core Content",
     items: [
       { key: "pages", label: "Page Heroes", icon: FileText },
+      { key: "sections", label: "Home & Page Content", icon: FileText },
       { key: "notices", label: "Official Noticeboard", icon: Bell },
       { key: "news", label: "News & Events", icon: Newspaper },
       { key: "awards", label: "Awards", icon: Trophy },
@@ -707,7 +711,7 @@ export default function AdminDashboardPage() {
   const [pickerFilterType, setPickerFilterType] = useState<"all" | "image" | "video" | "pdf">("all");
   const [inquiriesList, setInquiriesList] = useState<InquiryRecord[]>([]);
   const [inquiryFilterType, setInquiryFilterType] = useState<"All" | "Admission" | "Alumni" | "Contact">("All");
-  const [settingsSubTab, setSettingsSubTab] = useState<"general" | "hero" | "heritage" | "about" | "seo">("general");
+  const [settingsSubTab, setSettingsSubTab] = useState<"general" | "hero" | "heritage" | "about">("general");
   const [usersSubTab, setUsersSubTab] = useState<"users" | "roles">("users");
   const [previewRecord, setPreviewRecord] = useState<CmsRecord | null>(null);
 
@@ -739,7 +743,7 @@ export default function AdminDashboardPage() {
     (tabKey: TabKey) => {
       if (tabKey === "overview") return true;
       if (tabKey === "users" || tabKey === "audit") return isSuperAdmin;
-      if (tabKey === "settings") return isSuperAdmin || Boolean(user?.canManageSettings);
+      if (tabKey === "settings" || tabKey === "sections") return isSuperAdmin || Boolean(user?.canManageSettings);
       if (tabKey === "media") return canAccessMedia;
       return (
         hasAction(tabKey, "view") ||
@@ -1179,7 +1183,7 @@ export default function AdminDashboardPage() {
   };
 
   const openCreateModal = () => {
-    if (activeTab === "overview" || activeTab === "settings" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
+    if (activeTab === "overview" || activeTab === "settings" || activeTab === "sections" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
     const cfg = TAB_CONFIG[activeTab];
     const defaults: Record<string, unknown> = {};
     cfg.fields.forEach((f) => {
@@ -1195,7 +1199,7 @@ export default function AdminDashboardPage() {
   };
 
   const openEditModal = (record: CmsRecord) => {
-    if (activeTab === "overview" || activeTab === "settings" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
+    if (activeTab === "overview" || activeTab === "settings" || activeTab === "sections" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
     const cfg = TAB_CONFIG[activeTab];
     const initial: Record<string, unknown> = {};
     cfg.fields.forEach((f) => {
@@ -1262,7 +1266,7 @@ export default function AdminDashboardPage() {
 
   const handleSaveRecord = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (activeTab === "overview" || activeTab === "settings" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
+    if (activeTab === "overview" || activeTab === "settings" || activeTab === "sections" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
     const cfg = TAB_CONFIG[activeTab];
     setSaving(true);
 
@@ -1310,6 +1314,7 @@ export default function AdminDashboardPage() {
     if (
       activeTab === "overview" ||
       activeTab === "settings" ||
+      activeTab === "sections" ||
       activeTab === "users" ||
       activeTab === "audit" ||
       activeTab === "media" ||
@@ -1331,7 +1336,7 @@ export default function AdminDashboardPage() {
   };
 
   const handleDeleteRecord = async (id: string) => {
-    if (activeTab === "overview" || activeTab === "settings" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
+    if (activeTab === "overview" || activeTab === "settings" || activeTab === "sections" || activeTab === "users" || activeTab === "audit" || activeTab === "media" || activeTab === "inquiries") return;
     if (!confirm("Delete this record from MongoDB?")) return;
     const cfg = TAB_CONFIG[activeTab];
 
@@ -1361,7 +1366,7 @@ export default function AdminDashboardPage() {
   };
 
   const currentConfig =
-    activeTab !== "overview" && activeTab !== "settings" && activeTab !== "users" && activeTab !== "audit" && activeTab !== "media" && activeTab !== "inquiries"
+    activeTab !== "overview" && activeTab !== "settings" && activeTab !== "sections" && activeTab !== "users" && activeTab !== "audit" && activeTab !== "media" && activeTab !== "inquiries"
       ? TAB_CONFIG[activeTab]
       : null;
 
@@ -1388,8 +1393,10 @@ export default function AdminDashboardPage() {
   const currentPageLabel =
     activeTab === "overview"
       ? "Dashboard Overview"
+      : activeTab === "sections"
+      ? "Home & Page Content"
       : activeTab === "settings"
-      ? "Site Settings"
+      ? "Site Settings (SEO & Meta)"
       : activeTab === "users"
       ? "Users & Roles"
       : activeTab === "audit"
@@ -1400,7 +1407,7 @@ export default function AdminDashboardPage() {
       ? "Inquiries & Alumni Inbox"
       : TAB_CONFIG[activeTab].label;
 
-  const SidebarContent = () => (
+  const sidebarMarkup = (
     <div className="flex flex-col h-full bg-[#021812] text-slate-300">
       {/* Sidebar Brand Header */}
       <div className="h-16 px-5 border-b border-white/10 flex items-center gap-3 flex-shrink-0">
@@ -1444,7 +1451,7 @@ export default function AdminDashboardPage() {
                     ? mediaLibrary.length || null
                     : item.key === "inquiries"
                     ? inquiriesList.length || null
-                    : item.key !== "overview" && item.key !== "settings" && item.key !== "audit"
+                    : item.key !== "overview" && item.key !== "settings" && item.key !== "sections" && item.key !== "audit"
                     ? dataMap[item.key]?.length ?? 0
                     : null;
 
@@ -1544,7 +1551,7 @@ export default function AdminDashboardPage() {
 
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block w-64 flex-shrink-0 border-r border-slate-200">
-        <SidebarContent />
+        {sidebarMarkup}
       </aside>
 
       {/* Mobile Slide-Over Sidebar */}
@@ -1557,7 +1564,7 @@ export default function AdminDashboardPage() {
             className="w-64 h-full shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <SidebarContent />
+            {sidebarMarkup}
           </div>
         </div>
       )}
@@ -2343,43 +2350,47 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
-          {activeTab === "settings" && (isSuperAdmin || Boolean(user?.canManageSettings)) && (
+          {activeTab === "sections" && (isSuperAdmin || Boolean(user?.canManageSettings)) && (
             <div className="max-w-5xl space-y-5">
               <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-2xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div className="mb-6 space-y-4">
                   <div>
                     <h2 className="text-lg font-extrabold text-slate-900">
-                      Site Settings &amp; Page Sections
+                      Home &amp; Page Sections
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Edit each section in its own tab with live preview before saving to MongoDB.
                     </p>
                   </div>
 
-                  {/* Settings Sub-Tabs */}
-                  <div className="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+                  {/* Clean Full-Width Underline Tabs */}
+                  <div className="border-b border-slate-200 flex items-center gap-1 sm:gap-2 overflow-x-auto -mx-1 px-1">
                     {[
-                      { key: "general", label: "Banner & Contact" },
-                      { key: "hero", label: "Home Hero & Stats" },
-                      { key: "heritage", label: "50-Year Heritage" },
-                      { key: "about", label: "About & Association" },
-                      { key: "seo", label: "SEO & Meta" },
-                    ].map((t) => (
-                      <button
-                        key={t.key}
-                        type="button"
-                        onClick={() =>
-                          setSettingsSubTab(t.key as "general" | "hero" | "heritage" | "about" | "seo")
-                        }
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-                          settingsSubTab === t.key
-                            ? "bg-[#064E3B] text-white shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
+                      { key: "general", label: "Banner & Contact", icon: Bell },
+                      { key: "hero", label: "Home Hero & Stats", icon: Sparkles },
+                      { key: "heritage", label: "50-Year Heritage", icon: History },
+                      { key: "about", label: "About & Association", icon: Building },
+                    ].map((t) => {
+                      const Icon = t.icon;
+                      const active = settingsSubTab === t.key;
+                      return (
+                        <button
+                          key={t.key}
+                          type="button"
+                          onClick={() =>
+                            setSettingsSubTab(t.key as "general" | "hero" | "heritage" | "about")
+                          }
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                            active
+                              ? "border-[#064E3B] text-[#064E3B]"
+                              : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                          }`}
+                        >
+                          <Icon className={`w-3.5 h-3.5 ${active ? "text-[#064E3B]" : "text-slate-400"}`} />
+                          <span>{t.label}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -3217,8 +3228,36 @@ export default function AdminDashboardPage() {
                 </div>
                 )}
 
-                {/* Global SEO & OpenGraph */}
-                {settingsSubTab === "seo" && (
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <span className="text-[11px] text-slate-500">
+                    Saves all Home &amp; Page sections to MongoDB
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={saving}
+                    className="px-6 py-2.5 rounded-xl bg-[#064E3B] hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-60"
+                  >
+                    {saving ? "Saving..." : "Save Content"}
+                  </button>
+                </div>
+              </form>
+            </div>
+            </div>
+          )}
+
+          {activeTab === "settings" && (isSuperAdmin || Boolean(user?.canManageSettings)) && (
+            <div className="max-w-5xl space-y-5">
+              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-2xs">
+                <div className="mb-5">
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    Site Settings — SEO &amp; Meta
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Manage global search engine metadata, OpenGraph social preview, canonical URL, and Google Search Console verification.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSaveSettings} className="space-y-5">
                 <div className="space-y-4">
                   {/* Live Google Search Result Preview */}
                   <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
@@ -3351,18 +3390,17 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                 </div>
-                )}
 
                 <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
                   <span className="text-[11px] text-slate-500">
-                    Saves all Site Settings tabs to MongoDB
+                    Saves global SEO &amp; Meta settings to MongoDB
                   </span>
                   <button
                     type="submit"
                     disabled={saving}
                     className="px-6 py-2.5 rounded-xl bg-[#064E3B] hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-60"
                   >
-                    {saving ? "Saving..." : "Save Settings"}
+                    {saving ? "Saving..." : "Save SEO Settings"}
                   </button>
                 </div>
               </form>

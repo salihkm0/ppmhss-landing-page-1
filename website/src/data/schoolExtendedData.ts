@@ -72,6 +72,7 @@ export interface ClubItem {
   activities: string[];
   badgeColor: string;
   iconName: string;
+  image?: string;
 }
 
 export interface AcademicTopper {
@@ -867,7 +868,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "Instilling social consciousness through village adoption, blood donation camps, and palliative care support.",
     activities: ["Annual 7-day residential camp", "Blood donor registry", "Campus plastic-free initiative", "Elderly care outreach"],
     badgeColor: "emerald",
-    iconName: "HeartHandshake"
+    iconName: "HeartHandshake",
+    image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "club-2",
@@ -877,7 +879,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "A joint initiative with Kerala Police cultivating civic discipline, road safety ethics, and disaster response.",
     activities: ["Weekly parade & physical drills", "Traffic awareness campaigns", "Police station study visits", "Self-defense training"],
     badgeColor: "blue",
-    iconName: "ShieldCheck"
+    iconName: "ShieldCheck",
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "club-3",
@@ -887,7 +890,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "Encouraging experimental research, robotics models, and participation in the National Children's Science Congress.",
     activities: ["District Science Fair mentorship", "Astronomy sky-watching nights", "Chemistry lab demonstrations", "Eco-friendly science kits"],
     badgeColor: "teal",
-    iconName: "FlaskConical"
+    iconName: "FlaskConical",
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "club-4",
@@ -897,7 +901,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "Fostering eloquence in Malayalam, English, Arabic, and Urdu through debate, creative writing, and poetry recitals.",
     activities: ["Annual manuscript magazine 'Thoolika'", "Inter-school debates", "Poetry recitation contests", "Author talk series"],
     badgeColor: "amber",
-    iconName: "BookOpen"
+    iconName: "BookOpen",
+    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "club-5",
@@ -907,7 +912,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "Caring for the 4.5-acre green campus, maintaining the medicinal herb garden, and rainwater harvesting ponds.",
     activities: ["Medicinal plant biodiversity audit", "Tree planting drives", "Composting bio-waste", "Bird watching walks"],
     badgeColor: "emerald",
-    iconName: "Sprout"
+    iconName: "Sprout",
+    image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "club-6",
@@ -917,7 +923,8 @@ export const SCHOOL_CLUBS: ClubItem[] = [
     description: "Providing adolescent psychological counseling, peer mentoring, and expert guidance for NEET, JEE, KEAM, and CUET.",
     activities: ["Personality development workshops", "Entrance exam orientation", "Adolescent healthcare sessions", "University course guidance"],
     badgeColor: "violet",
-    iconName: "Sparkles"
+    iconName: "Sparkles",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
@@ -926,19 +933,22 @@ export const SPORTS_DISCIPLINES = [
     name: "Football",
     coach: "Sri. K. Ramesh (NIS)",
     facilities: "Full-size outdoor ground, floodlights, turf practice nets",
-    achievements: "Champions in Kondotty Sub-District Inter-School Football Cup (2024, 2025)"
+    achievements: "Champions in Kondotty Sub-District Inter-School Football Cup (2024, 2025)",
+    image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80"
   },
   {
     name: "Track & Field (Athletics)",
     coach: "Smt. M. Bindu",
     facilities: "400m 6-lane athletic track, high jump mats, shot put & discus ring",
-    achievements: "Over 8 individual gold medals in Malappuram Revenue District Athletics Meet"
+    achievements: "Over 8 individual gold medals in Malappuram Revenue District Athletics Meet",
+    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80"
   },
   {
     name: "Badminton & Volleyball",
     coach: "Sri. T. Sunil",
     facilities: "Concrete volleyball court, twin indoor badminton courts with LED illumination",
-    achievements: "Runners-up in District Sub-Junior Volleyball Championship"
+    achievements: "Runners-up in District Sub-Junior Volleyball Championship",
+    image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80"
   }
 ];
 

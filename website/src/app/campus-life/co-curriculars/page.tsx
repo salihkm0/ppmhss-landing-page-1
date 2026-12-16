@@ -120,30 +120,49 @@ export default function CoCurricularsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {SCHOOL_CLUBS.map((club) => (
+              {SCHOOL_CLUBS.map((club, idx) => (
                 <div
-                  key={club.id}
-                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between"
+                  key={club.id || idx}
+                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between group"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                  {club.image && (
+                    <div className="relative w-full h-44 bg-slate-100 overflow-hidden">
+                      <Image
+                        src={club.image}
+                        alt={club.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/95 text-slate-800 shadow-xs backdrop-blur-xs">
                         {club.membersCount}
                       </span>
                     </div>
+                  )}
 
-                    <h3 className="text-base font-bold text-slate-900 leading-snug">
-                      {club.name}
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      {club.description}
-                    </p>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      {!club.image && (
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                            {club.membersCount}
+                          </span>
+                        </div>
+                      )}
 
-                    <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-1">
+                      <h3 className="text-base font-bold text-slate-900 leading-snug">
+                        {club.name}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        {club.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
                       {club.activities.slice(0, 2).map((act, aIdx) => (
                         <span
                           key={aIdx}
-                          className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600"
+                          className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600"
                         >
                           {act}
                         </span>
@@ -173,17 +192,36 @@ export default function CoCurricularsPage() {
               {SPORTS_DISCIPLINES.map((sport, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between"
+                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:border-amber-300 hover:shadow-md transition-all flex flex-col justify-between group"
                 >
-                  <div>
-                    <span className="text-2xl font-black text-amber-500 font-mono">0{idx + 1}</span>
-                    <h3 className="text-xl font-bold text-slate-900 mt-2">{sport.name}</h3>
-                    <p className="text-xs font-semibold text-emerald-800 mt-0.5">Coach: {sport.coach}</p>
-                    <p className="text-xs text-slate-600 mt-3 leading-relaxed">
-                      <strong className="text-slate-700">Facilities: </strong>
-                      {sport.facilities}
-                    </p>
-                    <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                  {sport.image && (
+                    <div className="relative w-full h-44 bg-slate-100 overflow-hidden">
+                      <Image
+                        src={sport.image}
+                        alt={sport.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 text-xs font-black px-2.5 py-1 rounded-full bg-white/95 text-amber-600 font-mono shadow-xs">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      {!sport.image && (
+                        <span className="text-2xl font-black text-amber-500 font-mono">0{idx + 1}</span>
+                      )}
+                      <h3 className="text-lg font-bold text-slate-900">{sport.name}</h3>
+                      <p className="text-xs font-semibold text-emerald-800 mt-0.5">Coach: {sport.coach}</p>
+                      <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                        <strong className="text-slate-700">Facilities: </strong>
+                        {sport.facilities}
+                      </p>
+                    </div>
+                    <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
                       <strong>Recent Glory: </strong>{sport.achievements}
                     </div>
                   </div>
